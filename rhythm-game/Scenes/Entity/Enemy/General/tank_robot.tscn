@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="12_kmjla"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="13_m3va4"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="16_akvnt"]
+[ext_resource type="PackedScene" uid="uid://dh2ji37fvicom" path="res://Scenes/Entity/Enemy/Others/ring_shield.tscn" id="16_x57ug"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2q4t3"]
 
@@ -41,6 +42,11 @@ use_sprite = true
 use_scale = true
 effect_scene = ExtResource("11_cocbd")
 metadata/_custom_type_script = "uid://c4jv6sqdkonri"
+
+[sub_resource type="Resource" id="Resource_46ot4"]
+script = ExtResource("8_m7g07")
+effect_scene = ExtResource("16_x57ug")
+metadata/_custom_type_script = "uid://bbcfi1e602tuw"
 
 [node name="TankRobot" type="CharacterBody2D" unique_id=784210407]
 collision_layer = 8
@@ -82,7 +88,6 @@ metadata/_custom_type_script = "uid://bxcngec2b54ck"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1819290470]
 script = ExtResource("3_tfej5")
-max_health = 50
 metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 
 [node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=123378537 node_paths=PackedStringArray("hurt_box_component")]
@@ -101,7 +106,7 @@ script = ExtResource("5_xpk1k")
 enemy = NodePath("..")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
-effects = Array[ExtResource("6_x57ug")]([SubResource("Resource_jkmb8"), SubResource("Resource_gps8a"), SubResource("Resource_1b15t")])
+effects = Array[ExtResource("6_x57ug")]([SubResource("Resource_jkmb8"), SubResource("Resource_gps8a"), SubResource("Resource_1b15t"), SubResource("Resource_46ot4")])
 metadata/_custom_type_script = "uid://p85gg66bqnm8"
 
 [node name="FSM" type="Node" parent="." unique_id=1617274669 node_paths=PackedStringArray("initial_state")]

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dh2ji37fvicom"]
+
+[ext_resource type="Script" uid="uid://0wiqjddpq8cu" path="res://Scripts/Entity/Enemy/Others/ring_shield.gd" id="1_8j02x"]
+[ext_resource type="Script" uid="uid://40whe8vr2d5t" path="res://addons/donut_collision_polygon2D/donut_collision_polygon2D.gd" id="2_pg57u"]
+[ext_resource type="Texture2D" uid="uid://bmap38e2jv3w7" path="res://Assets/Effects/masks for  particles/masks for  particles/ring effect.png" id="3_1sglp"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fvaf1"]
+blend_mode = 1
+
+[node name="RingShield" type="Node2D" unique_id=1998561600 node_paths=PackedStringArray("staticBody2D")]
+script = ExtResource("1_8j02x")
+staticBody2D = NodePath("StaticBody2D")
+max_life = 5
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=282917184]
+collision_mask = 0
+
+[node name="DonutCollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1072819786]
+polygon = PackedVector2Array(1.2858367e-14, -210, 64.89357, -199.72188, 123.4349, -169.89357, 169.89357, -123.4349, 199.72188, -64.89357, 210, 0, 199.72188, 64.89357, 169.89357, 123.4349, 123.4349, 169.89357, 64.89357, 199.72188, 1.2858367e-14, 210, -64.89357, 199.72188, -123.4349, 169.89357, -169.89357, 123.4349, -199.72188, 64.89357, -210, 2.5716733e-14, -199.72188, -64.89357, -169.89357, -123.4349, -123.4349, -169.89357, -64.89357, -199.72188, -3.85751e-14, -210, -3.490128e-14, -190, -58.71323, -180.70074, -111.6792, -153.71323, -153.71323, -111.6792, -180.70074, -58.71323, -190, 2.326752e-14, -180.70074, 58.71323, -153.71323, 111.6792, -111.6792, 153.71323, -58.71323, 180.70074, 1.163376e-14, 190, 58.71323, 180.70074, 111.6792, 153.71323, 153.71323, 111.6792, 180.70074, 58.71323, 190, 0, 180.70074, -58.71323, 153.71323, -111.6792, 111.6792, -153.71323, 58.71323, -180.70074, 1.163376e-14, -190, 0.0001, -209.9999)
+script = ExtResource("2_pg57u")
+radius = 200.0
+width = 20.0
+quality = 20
+metadata/_custom_type_script = "uid://40whe8vr2d5t"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=548535625]
+collision_mask = 2
+
+[node name="DonutCollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=422326430]
+polygon = PackedVector2Array(1.310987e-14, -214.1075, 92.89776, -192.90419, 167.39598, -133.49384, 208.73938, -47.6434, 208.73938, 47.6434, 167.39598, 133.49384, 92.89776, 192.90419, 1.310987e-14, 214.1075, -92.89776, 192.90419, -167.39598, 133.49384, -208.73938, 47.6434, -208.73938, -47.6434, -167.39598, -133.49384, -92.89776, -192.90419, -3.932961e-14, -214.1075, -3.414677e-14, -185.8925, -80.65573, -167.48335, -145.33661, -115.90208, -181.23178, -41.36497, -181.23178, 41.36497, -145.33661, 115.90208, -80.65573, 167.48335, 1.1382257e-14, 185.8925, 80.65573, 167.48335, 145.33661, 115.90208, 181.23178, 41.36497, 181.23178, -41.36497, 145.33661, -115.90208, 80.65573, -167.48335, 1.1382257e-14, -185.8925, 0.0001, -214.10739)
+script = ExtResource("2_pg57u")
+radius = 200.0
+width = 28.215
+quality = 14
+metadata/_custom_type_script = "uid://40whe8vr2d5t"
+
+[node name="RingEffect" type="Sprite2D" parent="." unique_id=1120610144]
+material = SubResource("CanvasItemMaterial_fvaf1")
+scale = Vector2(1.015, 1.015)
+texture = ExtResource("3_1sglp")
+
+[connection signal="body_entered" from="Area2D" to="." method="_ring_hitted"]

@@ -120,11 +120,10 @@ inputControllerComponent = NodePath("../InputControllerComponent")
 flipperHitComponent = NodePath("../../MovementComponents/FlipperHitComponent")
 flipper = NodePath("../../VisualContainer/Flipper")
 
-[node name="PlayerSpecialControllerComponent" type="Node" parent="ControllerComponents" unique_id=2124146997 node_paths=PackedStringArray("player", "rigidBody2D", "special_scene")]
+[node name="PlayerSpecialControllerComponent" type="Node" parent="ControllerComponents" unique_id=2124146997 node_paths=PackedStringArray("player", "rigidBody2D")]
 script = ExtResource("10_cjsg0")
 player = NodePath("../..")
 rigidBody2D = NodePath("../../RigidBody2D")
-special_scene = NodePath("")
 
 [node name="MovementComponents" type="Node2D" parent="." unique_id=662177905]
 
