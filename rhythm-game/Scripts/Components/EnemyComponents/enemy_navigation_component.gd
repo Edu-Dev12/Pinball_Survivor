@@ -85,8 +85,6 @@ func find_structure() -> void:
 		if is_instance_valid(structure) and not structure.is_queued_for_deletion():
 			structure_list.append(structure)
 	
-	print(structure_list.size())
-	
 	if structure_list.size() > 0:
 		var target_to_remove: Node2D = structure_list[0]
 		for target_check in structure_list:

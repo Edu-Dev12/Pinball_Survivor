@@ -4,10 +4,11 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nm8h8"]
 
-[node name="ShieldComponent" type="Area2D" unique_id=1570859493]
+[node name="ShieldComponent" type="Area2D" unique_id=1570859493 node_paths=PackedStringArray("hurtbox")]
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("1_r3bbe")
+hurtbox = NodePath(".")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1407962703]
 shape = SubResource("RectangleShape2D_nm8h8")
