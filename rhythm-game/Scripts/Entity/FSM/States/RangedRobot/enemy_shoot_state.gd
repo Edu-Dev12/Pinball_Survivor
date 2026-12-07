@@ -15,7 +15,7 @@ func shoot_projectile() -> void:
 		var projectile = projectile_scene.instantiate()
 		projectile.global_position = character.global_position
 		character.get_parent().add_child(projectile)
-		projectile.start_tween_trajectory(navigation_component.target.global_position)
+		projectile.start_trajectory(navigation_component.target.global_position)
 		get_tree().create_timer(shoot_timer_interval, true, false, true).timeout.connect(shoot_projectile)
 
 func connect_target_death() -> void:

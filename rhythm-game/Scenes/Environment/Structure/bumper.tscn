@@ -30,7 +30,7 @@ animations = [{
 radius = 24.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vflbt"]
-radius = 23.0
+radius = 24.0
 
 [sub_resource type="Resource" id="Resource_avsp8"]
 script = ExtResource("7_lanh7")

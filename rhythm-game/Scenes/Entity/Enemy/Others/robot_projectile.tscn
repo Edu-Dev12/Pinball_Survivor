@@ -17,6 +17,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_52341"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rwye0"]
+radius = 11.0
 
 [sub_resource type="Resource" id="Resource_yu7ri"]
 script = ExtResource("7_lvtm0")
