@@ -114,6 +114,7 @@ func define_speed() -> void:
 	speed = randf_range(min_enemy_speed, max_enemy_speed)
 
 func start() -> void:
+	has_emitted_orbit = false
 	find_target()
 	is_active = true
 

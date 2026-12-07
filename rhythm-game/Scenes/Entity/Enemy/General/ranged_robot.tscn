@@ -70,6 +70,7 @@ avoidance_enabled = true
 radius = 25.0
 neighbor_distance = 40.0
 max_speed = 1500.0
+debug_enabled = true
 debug_path_custom_color = Color(1, 1, 0.12156863, 1)
 script = ExtResource("3_igqgm")
 enemy = NodePath("..")

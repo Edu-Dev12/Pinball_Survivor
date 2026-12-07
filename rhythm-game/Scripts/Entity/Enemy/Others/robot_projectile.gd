@@ -21,7 +21,7 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * projectile_speed
 	move_and_slide()
 
-func _on_hitbox_body_entered(node: Node2D) -> void:
+func _on_hitbox_body_entered(_node: Node2D) -> void:
 	projectile_struck()
 
 func projectile_struck() -> void:

@@ -4,13 +4,18 @@ class_name EnemyShootState
 const projectile_scene: PackedScene = preload("uid://c5vhcbswc1tbw")
 @export var navigation_component : EnemyNavigationComponent
 @export var shoot_timer_interval: float = 5.0
+var active : bool = false
 
 func enter() -> void:
-	shoot_projectile()
+	active = true
 	connect_target_death()
+	shoot_projectile()
+
+func exit() -> void:
+	active = false
 
 func shoot_projectile() -> void:
-	if not projectile_scene or not character: return
+	if not projectile_scene or not character or not active: return
 	if navigation_component.target:
 		var projectile = projectile_scene.instantiate()
 		projectile.global_position = character.global_position
