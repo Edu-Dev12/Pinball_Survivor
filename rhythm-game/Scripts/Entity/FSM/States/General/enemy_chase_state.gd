@@ -27,7 +27,8 @@ func exit() -> void:
 func connect_target_death() -> void:
 	var component = navigation_component.target.get_node_or_null("HealthComponent")
 	if component and component.has_signal("died"):
-		component.died.connect(redirect)
+		if not component.died.is_connected(redirect):
+			component.died.connect(redirect)
 
 func redirect() -> void:
 	character.velocity = Vector2.ZERO
