@@ -76,7 +76,7 @@ waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_owog0")])
 zone_size = Vector2(50, 300)
 
 [node name="BaseWaveSpawner2" parent="Enemies" unique_id=1235780487 instance=ExtResource("4_knogg")]
-position = Vector2(1180, 420)
+position = Vector2(1181, 420)
 waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_d68a7")])
 zone_size = Vector2(50, 300)
 

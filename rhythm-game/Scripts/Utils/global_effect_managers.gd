@@ -10,4 +10,4 @@ func spawn_effects(effects: Array[EffectData], context: Dictionary) -> void:
 		if instance:
 			effect_data.setup(instance, context)
 			instance.z_index = effect_data.z_index
-			add_child(instance)
+			add_child.call_deferred(instance)
