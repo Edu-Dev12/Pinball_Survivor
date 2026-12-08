@@ -213,6 +213,7 @@ metadata/_custom_type_script = "uid://dyl4bktkec1w0"
 
 [node name="EnemyExplodeState" type="Node" parent="FSM" unique_id=1158713691]
 script = ExtResource("6_pcolw")
+damage = 15
 metadata/_custom_type_script = "uid://cph3wab7jau4j"
 
 [node name="Animation" type="Node" parent="." unique_id=800673225]

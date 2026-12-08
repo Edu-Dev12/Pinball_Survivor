@@ -70,7 +70,6 @@ avoidance_enabled = true
 radius = 25.0
 neighbor_distance = 40.0
 max_speed = 1500.0
-debug_enabled = true
 debug_path_custom_color = Color(1, 1, 0.12156863, 1)
 script = ExtResource("3_igqgm")
 enemy = NodePath("..")
@@ -80,7 +79,7 @@ attack_off_set = 200.0
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1819290470]
 script = ExtResource("3_jkmb8")
-max_health = 30
+max_health = 20
 metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 
 [node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=123378537 node_paths=PackedStringArray("hurt_box_component")]
@@ -118,4 +117,4 @@ metadata/_custom_type_script = "uid://dyl4bktkec1w0"
 [node name="EnemyShootState" type="Node" parent="FSM" unique_id=472740757 node_paths=PackedStringArray("navigation_component")]
 script = ExtResource("18_o875d")
 navigation_component = NodePath("../../EnemyNavigationComponent")
-shoot_timer_interval = 2.0
+shoot_timer_interval = 3.5

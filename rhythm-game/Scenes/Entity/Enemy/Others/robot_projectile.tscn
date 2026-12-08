@@ -60,7 +60,7 @@ debug_color = Color(0.10476237, 0.6483589, 0, 0.41960785)
 collision_layer = 16
 collision_mask = 256
 script = ExtResource("2_qxbyj")
-damage = 1
+damage = 5
 metadata/_custom_type_script = "uid://nd4ko4vpkdi3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=58265491]
@@ -69,7 +69,6 @@ debug_color = Color(1, 0.003464259, 0.090711586, 0.41960785)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=326992947]
 script = ExtResource("3_x7hyo")
-max_health = 1
 metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 
 [node name="EnemyDeathComponent" type="Node" parent="." unique_id=513270981 node_paths=PackedStringArray("enemy", "animated_sprite_2d", "health_component")]

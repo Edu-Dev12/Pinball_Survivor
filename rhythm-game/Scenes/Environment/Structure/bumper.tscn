@@ -79,6 +79,7 @@ debug_color = Color(0.7935812, 0.4267305, 7.70092e-07, 0.41960785)
 
 [node name="HealthComponent" type="Node2D" parent="." unique_id=913220320]
 script = ExtResource("1_oghan")
+max_health = 100
 
 [node name="HPBarComponent" parent="." unique_id=734155304 node_paths=PackedStringArray("health_component") instance=ExtResource("7_avsp8")]
 offset_top = -37.0
