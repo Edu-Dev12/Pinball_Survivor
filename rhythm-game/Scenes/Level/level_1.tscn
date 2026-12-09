@@ -5,167 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cy7k5gbhf1b5i" path="res://Scenes/Entity/Enemy/Boss/boss_ovni.tscn" id="2_4snqv"]
 [ext_resource type="PackedScene" uid="uid://c46x7behm7yyv" path="res://Scenes/Entity/Player/player.tscn" id="2_m5hwo"]
 [ext_resource type="PackedScene" uid="uid://cs5005lieyom7" path="res://Scenes/Environment/Spawner/base_wave_spawner.tscn" id="4_knogg"]
-[ext_resource type="Script" uid="uid://svqn7y4t103m" path="res://Resource/Enemy/enemy_to_spawn_data.gd" id="6_c458c"]
-[ext_resource type="Script" uid="uid://c4jl11v3ndkde" path="res://Resource/Enemy/wave_data.gd" id="6_d68a7"]
 [ext_resource type="PackedScene" uid="uid://dl56cslmn1pl7" path="res://Scenes/Environment/Structure/bumper.tscn" id="6_uoico"]
-[ext_resource type="PackedScene" uid="uid://dssk46d0vkivi" path="res://Scenes/Entity/Enemy/General/explosive_robot.tscn" id="7_mt3j2"]
-[ext_resource type="PackedScene" uid="uid://c0x055v7lojwu" path="res://Scenes/Entity/Enemy/General/chase_robot.tscn" id="8_mt3j2"]
-[ext_resource type="PackedScene" uid="uid://cjvyrpcpob77s" path="res://Scenes/Entity/Enemy/General/ranged_robot.tscn" id="9_mt3j2"]
 [ext_resource type="PackedScene" uid="uid://25sxyhdpt47y" path="res://Scenes/Environment/Spawner/boss_spawner.tscn" id="9_q2tg5"]
-
-[sub_resource type="Resource" id="Resource_mt3j2"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 3
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_owog0"]
-script = ExtResource("6_d68a7")
-spawn_interval_enemies = 1.0
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_mt3j2")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_y7471"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 5
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_uf8hr"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_y7471")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_3juip"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 4
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_jn63p"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("9_mt3j2")
-quantity = 1
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_jrwi5"]
-script = ExtResource("6_d68a7")
-spawn_interval_enemies = 1.0
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_3juip"), SubResource("Resource_jn63p")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_dujba"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("9_mt3j2")
-quantity = 2
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_nswyt"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_dujba")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_axxus"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("8_mt3j2")
-quantity = 1
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_eqj4t"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 4
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_hxng5"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_axxus"), SubResource("Resource_eqj4t")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_o0ro1"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 4
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_3a08j"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("9_mt3j2")
-quantity = 1
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_0emyc"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_o0ro1"), SubResource("Resource_3a08j")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_unuuj"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("8_mt3j2")
-quantity = 1
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_akeww"]
-script = ExtResource("6_d68a7")
-spawn_interval_enemies = 1.0
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_mt3j2"), SubResource("Resource_unuuj")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_fvaf1"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_y7471")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_hnohd"]
-script = ExtResource("6_d68a7")
-spawn_interval_enemies = 1.0
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_3juip"), SubResource("Resource_jn63p")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_50v45"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_dujba")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_lrh7k"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_eqj4t")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_kq4fe"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("8_mt3j2")
-quantity = 1
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_ia3c5"]
-script = ExtResource("6_d68a7")
-spawn_interval_groups = 10.0
-wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_o0ro1"), SubResource("Resource_3a08j"), SubResource("Resource_kq4fe")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_o1g8r"]
 vertices = PackedVector2Array(599.35156, 300, 874, 203.35156, 891.1797, 198.74219, 1199.8906, 545.0078, 594.7422, 317.1797, 856.8203, 198.74219, 1194.1016, 11.9609375, 908.35156, 169, 903.7422, 151.82031, 903.7422, 186.17969, 844.2578, 186.17969, 594.7422, 282.8203, 839.64844, 169, 582.1797, 270.2578, 278.7422, 455.1797, 283.35156, 438, 891.1797, 139.25781, 582.1797, 329.7422, 278.7422, 420.8203, 565, 334.35156, 547.8203, 329.7422, 535.2578, 317.1797, 530.64844, 300, 266.1797, 408.2578, 844.2578, 151.82031, 565, 265.64844, -45.03125, 8.03125, 535.2578, 282.8203, 249, 403.64844, 266.1797, 467.7422, 874, 134.64844, 856.8203, 139.25781, 547.8203, 270.2578, 231.82031, 408.2578, -46.960938, 546.97656, 219.25781, 420.8203, 214.64844, 438, 219.25781, 455.1797, 231.82031, 467.7422, 249, 472.35156)
@@ -177,13 +18,13 @@ source_geometry_group_name = &"Structure"
 [node name="Level_1" type="Node2D" unique_id=989795356 node_paths=PackedStringArray("level_map", "player", "enemies", "boss_spawner")]
 script = ExtResource("1_m5hwo")
 next_level = "run_over_level"
-level_map = NodePath("Pinball_Machine")
+level_map = NodePath("PinballMachine")
 level_initial_time_seconds = 180
 player = NodePath("Player")
 enemies = NodePath("Enemies")
 boss_spawner = NodePath("Enemies/BossSpawner")
 
-[node name="Pinball_Machine" parent="." unique_id=1384302898 instance=ExtResource("1_k541i")]
+[node name="PinballMachine" parent="." unique_id=1384302898 instance=ExtResource("1_k541i")]
 
 [node name="Player" parent="." unique_id=288184236 instance=ExtResource("2_m5hwo")]
 position = Vector2(450.99994, 223)
@@ -191,17 +32,15 @@ position = Vector2(450.99994, 223)
 [node name="Enemies" type="Node2D" parent="." unique_id=1268715982]
 
 [node name="BaseWaveSpawner" parent="Enemies" unique_id=568859415 instance=ExtResource("4_knogg")]
-position = Vector2(-30, 150)
-waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_owog0"), SubResource("Resource_uf8hr"), SubResource("Resource_jrwi5"), SubResource("Resource_nswyt"), SubResource("Resource_hxng5"), SubResource("Resource_0emyc")])
+position = Vector2(-30, 220)
 zone_size = Vector2(50, 300)
 
 [node name="BaseWaveSpawner2" parent="Enemies" unique_id=1235780487 instance=ExtResource("4_knogg")]
-position = Vector2(1181, 420)
-waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_akeww"), SubResource("Resource_fvaf1"), SubResource("Resource_hnohd"), SubResource("Resource_50v45"), SubResource("Resource_lrh7k"), SubResource("Resource_ia3c5")])
+position = Vector2(1180, 360)
 zone_size = Vector2(50, 300)
 
 [node name="BossSpawner" parent="Enemies" unique_id=603247444 instance=ExtResource("9_q2tg5")]
-position = Vector2(140, 115)
+position = Vector2(155, 150)
 boss_to_spawn = ExtResource("2_4snqv")
 
 [node name="Structures" type="Node2D" parent="." unique_id=1233858462]
