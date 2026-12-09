@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://nd4ko4vpkdi3" path="res://Scripts/Components/HitboxComponents/hitbox_component.gd" id="4_okwah"]
 [ext_resource type="Script" uid="uid://p85gg66bqnm8" path="res://Scripts/Components/EnemyComponents/enemy_death_component.gd" id="4_v2fdq"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="6_6fkno"]
-[ext_resource type="PackedScene" uid="uid://bhq7ci643e2yj" path="res://Scenes/Effects/base_score_effect.tscn" id="6_q5wtb"]
 [ext_resource type="PackedScene" uid="uid://dlsfpaiiacyim" path="res://Scenes/Effects/hit_effect.tscn" id="7_57g3f"]
 [ext_resource type="Script" uid="uid://bvkt1n1tetopp" path="res://Scripts/Entity/FSM/States/Boss/boss_idling.gd" id="7_trbu4"]
 [ext_resource type="Script" uid="uid://b6rep5mr8lt6k" path="res://Scripts/Entity/FSM/States/Boss/boss_fighting.gd" id="8_ra502"]
@@ -72,7 +71,7 @@ debug_color = Color(0.9954062, 0, 0.21373373, 0.41960785)
 collision_layer = 16
 collision_mask = 256
 script = ExtResource("4_okwah")
-damage = 1
+damage = 10
 metadata/_custom_type_script = "uid://nd4ko4vpkdi3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1449839098]
@@ -97,11 +96,8 @@ script = ExtResource("1_dmrh2")
 max_health = 250
 metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 
-[node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=1446800304 node_paths=PackedStringArray("source", "hurt_box_component")]
+[node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=1446800304 node_paths=PackedStringArray("hurt_box_component")]
 script = ExtResource("3_nsn1a")
-rebounce_force = 10.0
-passthrough_speed = 9999.0
-source = NodePath("..")
 hurt_box_component = NodePath("../HurtboxComponent")
 metadata/_custom_type_script = "uid://dirog1u42u7vt"
 
@@ -111,8 +107,6 @@ enemy = NodePath("..")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
 score_value = 10000
-score_effect_scene = ExtResource("6_q5wtb")
-hit_effect_scene = ExtResource("7_57g3f")
 metadata/_custom_type_script = "uid://p85gg66bqnm8"
 
 [node name="WhiteHitEffect" type="Node" parent="." unique_id=1123934787 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
