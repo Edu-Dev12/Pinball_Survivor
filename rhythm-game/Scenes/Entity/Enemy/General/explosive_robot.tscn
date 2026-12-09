@@ -185,7 +185,6 @@ attack_off_set = 20.0
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1531943528]
 script = ExtResource("2_x1513")
-max_health = 100
 metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 
 [node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=274603130 node_paths=PackedStringArray("hurt_box_component")]
