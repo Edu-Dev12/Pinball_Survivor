@@ -7,6 +7,7 @@ class_name PlayerBody
 @export var max_speed: float = 1200.0
 @export var passthrough_speed: float = 1000.0
 
+@export var passThroughControllerComponent: PassThroughControllerComponent
 @export var flipperControllerComponent: FlipperControllerComponent
 @export var inputControllerComponent: InputControllerComponent
 
