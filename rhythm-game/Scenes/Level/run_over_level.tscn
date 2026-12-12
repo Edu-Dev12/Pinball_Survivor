@@ -80,6 +80,13 @@ theme_override_fonts/font = ExtResource("2_0iy0i")
 theme_override_font_sizes/font_size = 20
 text = "Try Again"
 
+[node name="MainMenu" type="Button" parent="CanvasLayer/RunOverScreen/CenterContainer/VBoxContainer" unique_id=319012505]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0iy0i")
+theme_override_font_sizes/font_size = 20
+text = "Main Menu"
+
 [node name="CloseGame" type="Button" parent="CanvasLayer/RunOverScreen/CenterContainer/VBoxContainer" unique_id=1959209269]
 unique_name_in_owner = true
 layout_mode = 2

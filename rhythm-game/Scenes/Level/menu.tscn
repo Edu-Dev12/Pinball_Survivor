@@ -1,3 +1,77 @@
 [gd_scene format=3 uid="uid://d3vqqvvmjt071"]
 
+[ext_resource type="FontFile" uid="uid://mfxvgdgfyh7a" path="res://Assets/Fonts/gilgongo.regular.ttf" id="1_2bcmu"]
+[ext_resource type="Script" uid="uid://4ar116n8d4vg" path="res://Scripts/Level/menu_level.gd" id="1_kateb"]
+
 [node name="Menu" type="Node2D" unique_id=576646292]
+script = ExtResource("1_kateb")
+next_level = "level_1"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1255704038]
+
+[node name="MenuScreen" type="Control" parent="CanvasLayer" unique_id=659328237]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/MenuScreen" unique_id=67489538]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MenuScreen/CenterContainer" unique_id=1380994292]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MenuScreen/CenterContainer/VBoxContainer" unique_id=998364613]
+layout_mode = 2
+theme_override_constants/separation = -30
+
+[node name="Pinball" type="Label" parent="CanvasLayer/MenuScreen/CenterContainer/VBoxContainer/VBoxContainer" unique_id=1851070560]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.045932345, 0.13592553, 0.37594855, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_2bcmu")
+theme_override_font_sizes/font_size = 100
+text = "Pinball"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Survivors" type="Label" parent="CanvasLayer/MenuScreen/CenterContainer/VBoxContainer/VBoxContainer" unique_id=1609975967]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 1
+theme_override_colors/font_outline_color = Color(0.6787812, 0.48725545, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_2bcmu")
+theme_override_font_sizes/font_size = 60
+text = "Survivors"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartRun" type="Button" parent="CanvasLayer/MenuScreen/CenterContainer/VBoxContainer" unique_id=96289793]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_2bcmu")
+theme_override_font_sizes/font_size = 20
+text = "Start Run"
+
+[node name="Credits" type="Button" parent="CanvasLayer/MenuScreen/CenterContainer/VBoxContainer" unique_id=917320965]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_2bcmu")
+theme_override_font_sizes/font_size = 20
+text = "Credits"
+
+[node name="CloseGame" type="Button" parent="CanvasLayer/MenuScreen/CenterContainer/VBoxContainer" unique_id=187655790]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_2bcmu")
+theme_override_font_sizes/font_size = 20
+text = "Close Game"
