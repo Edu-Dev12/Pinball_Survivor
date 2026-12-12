@@ -12,6 +12,7 @@ class_name RebounceBehaviorComponent
 @export_range(0.0, 100.0, 1.0, "suffix:%") var bounce_damping: float = 0.0
 
 @export_group("PASS_THROUGH")
+@export var can_pass_through: bool = true
 @export var speed_slowdown_rate: float = 1.1
 
 var source: Node2D
@@ -42,6 +43,8 @@ func apply_bounce_and_knockback(target: Node2D) -> void:
 func check_rigid_body(target: Node2D) -> Node2D:
 	if target is PlayerBody:
 		return get_tree().get_first_node_in_group(Global.PLAYER_BODY_GROUP) as RigidBody2D
+	if target is Multiball:
+		return target.rigidBody2D
 	return target
 
 #-----------------------------------
@@ -52,7 +55,8 @@ func apply_bounce(target: Node2D) -> void:
 	if target is RigidBody2D:
 		
 		if target.get_parent() is PlayerBody and target.get_parent().passThroughControllerComponent and target.get_parent().passThroughControllerComponent.pass_through_enabled:
-			pass_through(target.get_parent())
+			if can_pass_through:
+				pass_through(target.get_parent())
 		else:
 			rigidbody_bounce(target)
 
@@ -79,9 +83,7 @@ func apply_knockback(target: Node2D, knockback_force: float) -> void:
 	knockback_velocity = knockback_direction * knockback_force
 
 func pass_through(target: PlayerBody):
-	print("PASS")
 	TimeManager.slow_motion_cascade()
-	target.rigidBody2D.linear_velocity = target.rigidBody2D.linear_velocity / speed_slowdown_rate
 	
 	var camera = get_tree().get_first_node_in_group(Global.CAMERA_GROUP)
 	if camera and camera.has_node("CameraShakeComponent"):

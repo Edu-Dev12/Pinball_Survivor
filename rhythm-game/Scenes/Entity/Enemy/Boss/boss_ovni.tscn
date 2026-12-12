@@ -99,6 +99,7 @@ metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 [node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=1446800304 node_paths=PackedStringArray("hurt_box_component")]
 script = ExtResource("3_nsn1a")
 hurt_box_component = NodePath("../HurtboxComponent")
+can_pass_through = false
 metadata/_custom_type_script = "uid://dirog1u42u7vt"
 
 [node name="EnemyDeathComponent" type="Node" parent="." unique_id=1082359465 node_paths=PackedStringArray("enemy", "animated_sprite_2d", "health_component")]

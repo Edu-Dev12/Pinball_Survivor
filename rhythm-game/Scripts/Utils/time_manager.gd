@@ -21,7 +21,7 @@ func slow_motion_cascade():
 	cascade_level += 1
 	
 	var base_slow: float = 0.9
-	var target_time_scale: float = max(0.3, base_slow - (cascade_level * 0.10))
+	var target_time_scale: float = max(0.3, base_slow - (cascade_level * 0.2))
 	
 	Engine.time_scale = target_time_scale
 	#AudioServer.playback_speed_scale = target_time_scale

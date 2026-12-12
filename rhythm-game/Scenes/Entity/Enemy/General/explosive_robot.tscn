@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="16_647ke"]
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="16_td6jc"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="17_srl2u"]
+[ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="19_hvhef"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rrj3t"]
 radius = 14.035668
@@ -190,6 +191,7 @@ metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 [node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=274603130 node_paths=PackedStringArray("hurt_box_component")]
 script = ExtResource("5_t6tdw")
 hurt_box_component = NodePath("../HurtboxComponent")
+knockback_standard_force = 300.0
 bounce_force = 30.0
 metadata/_custom_type_script = "uid://dirog1u42u7vt"
 
@@ -231,3 +233,9 @@ root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_pv2mu")
 advance_expression_base_node = NodePath("../ExplosiveRobotAnimation")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="WhiteHitEffect" type="Node" parent="." unique_id=1867283644 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
+script = ExtResource("19_hvhef")
+animated_sprite = NodePath("../AnimatedSprite2D")
+hurt_box = NodePath("../HurtboxComponent")
+metadata/_custom_type_script = "uid://c1thi6r2w1nda"

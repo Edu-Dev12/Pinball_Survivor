@@ -86,7 +86,8 @@ metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
 script = ExtResource("4_gps8a")
 hurt_box_component = NodePath("../HurtboxComponent")
 knockback_standard_force = 300.0
-bounce_force = 50.0
+bounce_force = 300.0
+speed_slowdown_rate = 0.1
 metadata/_custom_type_script = "uid://dirog1u42u7vt"
 
 [node name="WhiteHitEffect" type="Node" parent="." unique_id=1365851530 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
