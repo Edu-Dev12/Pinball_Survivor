@@ -82,7 +82,7 @@ func apply_knockback(target: Node2D, knockback_force: float) -> void:
 	var knockback_direction: Vector2 = (source.global_position - target.global_position).normalized()
 	knockback_velocity = knockback_direction * knockback_force
 
-func pass_through(target: PlayerBody):
+func pass_through(_target: PlayerBody):
 	TimeManager.slow_motion_cascade()
 	
 	var camera = get_tree().get_first_node_in_group(Global.CAMERA_GROUP)
