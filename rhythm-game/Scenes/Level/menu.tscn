@@ -75,3 +75,55 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_2bcmu")
 theme_override_font_sizes/font_size = 20
 text = "Close Game"
+
+[node name="CreditsPanel" type="CenterContainer" parent="CanvasLayer/MenuScreen" unique_id=385972418]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MenuScreen/CreditsPanel" unique_id=1666703983]
+custom_minimum_size = Vector2(700, 500)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/MenuScreen/CreditsPanel/PanelContainer" unique_id=1905596060]
+layout_mode = 2
+color = Color(0.29803923, 0.4117647, 0.7882353, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MenuScreen/CreditsPanel/PanelContainer/ColorRect" unique_id=55813420]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 10
+
+[node name="CreditsLabel" type="Label" parent="CanvasLayer/MenuScreen/CreditsPanel/PanelContainer/ColorRect/MarginContainer" unique_id=150702303]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.045932345, 0.13592553, 0.37594855, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_2bcmu")
+theme_override_font_sizes/font_size = 65
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/MenuScreen/CreditsPanel/PanelContainer/ColorRect" unique_id=1241217495]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="CloseCredits" type="Button" parent="CanvasLayer/MenuScreen/CreditsPanel/PanelContainer/ColorRect/MarginContainer2" unique_id=886150892]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_2bcmu")
+theme_override_font_sizes/font_size = 20
+text = " Close"
