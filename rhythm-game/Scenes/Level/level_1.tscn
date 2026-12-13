@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c0x055v7lojwu" path="res://Scenes/Entity/Enemy/General/chase_robot.tscn" id="8_mt3j2"]
 [ext_resource type="PackedScene" uid="uid://cjvyrpcpob77s" path="res://Scenes/Entity/Enemy/General/ranged_robot.tscn" id="9_mt3j2"]
 [ext_resource type="PackedScene" uid="uid://25sxyhdpt47y" path="res://Scenes/Environment/Spawner/boss_spawner.tscn" id="9_q2tg5"]
+[ext_resource type="PackedScene" uid="uid://482gmqekuy21" path="res://Scenes/Entity/Enemy/General/tank_robot.tscn" id="12_akeww"]
 
 [sub_resource type="Resource" id="Resource_fvaf1"]
 script = ExtResource("6_c458c")
@@ -189,32 +190,15 @@ metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_srl2u"]
 script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
+enemy_type = ExtResource("12_akeww")
 quantity = 2
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_hnohd"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("9_mt3j2")
-quantity = 1
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
 [sub_resource type="Resource" id="Resource_4snqv"]
 script = ExtResource("6_d68a7")
 all_enemies_must_be_dead_to_finish = true
 wave_time = 5.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_srl2u"), SubResource("Resource_hnohd")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_50v45"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 4
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_lrh7k"]
-script = ExtResource("6_d68a7")
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_50v45")])
+enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_srl2u")])
 metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_o1g8r"]
@@ -252,9 +236,8 @@ zone_size = Vector2(50, 300)
 
 [node name="SpawnerTest" parent="Enemies" unique_id=1039724828 instance=ExtResource("4_knogg")]
 position = Vector2(-30, 220)
-enabled = false
 loop_after_all_waves = true
-waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_4snqv"), SubResource("Resource_lrh7k")])
+waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_4snqv")])
 zone_size = Vector2(50, 300)
 
 [node name="BossSpawner" parent="Enemies" unique_id=603247444 instance=ExtResource("9_q2tg5")]
@@ -262,6 +245,7 @@ position = Vector2(180, 150)
 boss_to_spawn = ExtResource("2_4snqv")
 
 [node name="Structures" type="Node2D" parent="." unique_id=1233858462]
+position = Vector2(0, 1)
 
 [node name="Bumper" parent="Structures" unique_id=1580442525 instance=ExtResource("6_uoico")]
 position = Vector2(565, 300)
