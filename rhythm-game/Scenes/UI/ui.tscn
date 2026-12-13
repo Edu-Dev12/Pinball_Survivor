@@ -25,6 +25,7 @@ grow_vertical = 2
 script = ExtResource("2_c7mb3")
 
 [node name="MarginContainer" type="MarginContainer" parent="UIController/UI" unique_id=425369471]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0

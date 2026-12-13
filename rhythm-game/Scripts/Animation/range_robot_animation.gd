@@ -17,7 +17,7 @@ func _ready() -> void:
 	enemy_shoot_state.is_shooting.connect(set_shooting)
 	
 func _physics_process(_delta: float) -> void:
-		if animatedSprite2D:
+		if animatedSprite2D and is_chasing:
 			animatedSprite2D.flip_h = characterBody2D.velocity.x >= 0
 
 func set_chasing(active: bool):

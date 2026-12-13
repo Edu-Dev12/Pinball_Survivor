@@ -25,6 +25,7 @@ quality = 20
 metadata/_custom_type_script = "uid://40whe8vr2d5t"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=548535625]
+visible = false
 collision_mask = 2
 
 [node name="DonutCollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=422326430]

@@ -2,6 +2,7 @@ extends Camera2D
 class_name Camera
 
 @export var cameraShakeComponent: CameraShakeComponent
+@export var cameraZoomComponent: CameraZoomComponent
 @onready var label: Label = $"../CanvasLayer/Label"
 
 

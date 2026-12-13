@@ -32,6 +32,10 @@ bounce = 1.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_rm36b"]
 radius = 20.4988
 
+[sub_resource type="Curve" id="Curve_yrgus"]
+_data = [Vector2(0.14356434, 0), 0.0, 0.0, 0, 0, Vector2(0.44554454, 0), 0.0, 0.0, 0, 0, Vector2(0.84653467, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
 [sub_resource type="Curve" id="Curve_mcf8x"]
 _data = [Vector2(0, 0.12396699), 0.0, 0.0, 0, 0, Vector2(0.3704319, 0.8937007), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
@@ -123,6 +127,8 @@ hit_cooldown = 0.2
 inputControllerComponent = NodePath("../InputControllerComponent")
 flipperHitComponent = NodePath("../../MovementComponents/FlipperHitComponent")
 flipper = NodePath("../../VisualContainer/Flipper")
+max_charge_zoom = 1.0
+zoom_curve = SubResource("Curve_yrgus")
 
 [node name="PlayerSpecialControllerComponent" type="Node" parent="ControllerComponents" unique_id=2124146997 node_paths=PackedStringArray("player", "rigidBody2D", "special_scene")]
 script = ExtResource("10_cjsg0")
@@ -135,6 +141,7 @@ cooldown_time = 20.0
 rotation = 0.0027932571
 script = ExtResource("11_wjfq1")
 multiball_scene = ExtResource("12_yrgus")
+amount = 4
 min_radius = 30.0
 max_radius = 40.0
 metadata/_custom_type_script = "uid://be75ofbvmjl6n"
