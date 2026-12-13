@@ -275,3 +275,6 @@ position = Vector2(874, 169)
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1646438040]
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_o1g8r")
+
+[node name="ChaseRobot" parent="." unique_id=784210407 instance=ExtResource("8_mt3j2")]
+position = Vector2(127, 200)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0x055v7lojwu"]
 
-[ext_resource type="Texture2D" uid="uid://0ltkrosjoiof" path="res://Assets/Entity/Enemy/skull007.png" id="1_0l7tl"]
+[ext_resource type="Texture2D" uid="uid://cxx0hlhua5brj" path="res://Assets/Entity/Enemy/enemy_arena_spritesheet.png" id="1_0l7tl"]
 [ext_resource type="Script" uid="uid://csy647r8tv7w5" path="res://Scripts/Components/HurtboxComponents/hurtbox_component.gd" id="2_ljj10"]
 [ext_resource type="Script" uid="uid://clwsd3i4f8ndy" path="res://Scripts/Components/HealthComponents/health_component.gd" id="3_tfej5"]
 [ext_resource type="Script" uid="uid://bxcngec2b54ck" path="res://Scripts/Components/EnemyComponents/enemy_navigation_component.gd" id="3_u015u"]
@@ -17,27 +17,78 @@
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="13_m3va4"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="16_akvnt"]
 [ext_resource type="PackedScene" uid="uid://dh2ji37fvicom" path="res://Scenes/Entity/Enemy/Others/ring_shield.tscn" id="16_x57ug"]
+[ext_resource type="Script" uid="uid://bmiwluniofhf3" path="res://Scripts/Animation/chase_robot_animation.gd" id="18_c3w8u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c3w8u"]
 atlas = ExtResource("1_0l7tl")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(0, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp23e"]
+atlas = ExtResource("1_0l7tl")
+region = Rect2(289, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0yy0"]
+atlas = ExtResource("1_0l7tl")
+region = Rect2(578, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgkxk"]
+atlas = ExtResource("1_0l7tl")
+region = Rect2(867, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2egxn"]
+atlas = ExtResource("1_0l7tl")
+region = Rect2(1156, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3gbg"]
+atlas = ExtResource("1_0l7tl")
+region = Rect2(1445, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65ktf"]
+atlas = ExtResource("1_0l7tl")
+region = Rect2(1734, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxhgi"]
+atlas = ExtResource("1_0l7tl")
+region = Rect2(2023, 0, 289, 205)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pv2mu"]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c3w8u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp23e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0yy0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgkxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2egxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3gbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65ktf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxhgi")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2q4t3"]
+radius = 8.0
+height = 16.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yq865"]
-radius = 16.0
-height = 40.0
+height = 20.0
 
 [sub_resource type="Resource" id="Resource_jkmb8"]
 script = ExtResource("8_m7g07")
@@ -67,7 +118,11 @@ collision_layer = 8
 collision_mask = 73
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=341786286]
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_pv2mu")
+autoplay = "default"
+frame_progress = 0.86761516
+flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=722189245]
 shape = SubResource("CapsuleShape2D_2q4t3")
@@ -129,3 +184,10 @@ script = ExtResource("16_akvnt")
 navigation_component = NodePath("../../EnemyNavigationComponent")
 permanent_chase = true
 metadata/_custom_type_script = "uid://dyl4bktkec1w0"
+
+[node name="Animation" type="Node" parent="." unique_id=606341204]
+
+[node name="ChaseRobotAnimation" type="Node" parent="Animation" unique_id=359216169 node_paths=PackedStringArray("animatedSprite2D", "characterBody2D")]
+script = ExtResource("18_c3w8u")
+animatedSprite2D = NodePath("../../AnimatedSprite2D")
+characterBody2D = NodePath("../..")
