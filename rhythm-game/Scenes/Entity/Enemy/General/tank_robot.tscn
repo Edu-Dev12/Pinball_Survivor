@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://482gmqekuy21"]
+
+[ext_resource type="Texture2D" uid="uid://0ltkrosjoiof" path="res://Assets/Entity/Enemy/skull007.png" id="1_48oly"]
+[ext_resource type="Script" uid="uid://csy647r8tv7w5" path="res://Scripts/Components/HurtboxComponents/hurtbox_component.gd" id="2_ymppw"]
+[ext_resource type="Script" uid="uid://bxcngec2b54ck" path="res://Scripts/Components/EnemyComponents/enemy_navigation_component.gd" id="3_7b7r8"]
+[ext_resource type="PackedScene" uid="uid://v0xdc008teow" path="res://Scenes/Entity/Enemy/Others/barrier_component.tscn" id="4_tbmxp"]
+[ext_resource type="Script" uid="uid://clwsd3i4f8ndy" path="res://Scripts/Components/HealthComponents/health_component.gd" id="4_u0kmr"]
+[ext_resource type="Script" uid="uid://dirog1u42u7vt" path="res://Scripts/Components/BehaviorComponents/rebounce_behavior_component.gd" id="5_tbmxp"]
+[ext_resource type="Script" uid="uid://p85gg66bqnm8" path="res://Scripts/Components/EnemyComponents/enemy_death_component.gd" id="6_ynq40"]
+[ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="7_2g56d"]
+[ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="8_gu734"]
+[ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="10_tbmxp"]
+[ext_resource type="Script" uid="uid://wr5bhsw1p8b8" path="res://Scripts/Entity/FSM/States/enemy_orbit_structure_state.gd" id="11_ynq40"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o1g8r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_48oly")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x50mg"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_48oly"]
+radius = 20.0
+
+[node name="TankRobot" type="CharacterBody2D" unique_id=1794565976]
+collision_layer = 8
+collision_mask = 73
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=31541627]
+sprite_frames = SubResource("SpriteFrames_o1g8r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1564355566]
+shape = SubResource("CircleShape2D_x50mg")
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=878963831 node_paths=PackedStringArray("health_component")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_ymppw")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://csy647r8tv7w5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=485843488]
+shape = SubResource("CircleShape2D_48oly")
+debug_color = Color(0.99636346, 0, 0.19687605, 0.41960785)
+
+[node name="EnemyNavigationComponent" type="NavigationAgent2D" parent="." unique_id=284752994 node_paths=PackedStringArray("enemy", "rebounce_behavior_component")]
+avoidance_enabled = true
+max_speed = 1000.0
+script = ExtResource("3_7b7r8")
+enemy = NodePath("..")
+rebounce_behavior_component = NodePath("../RebounceBehaviorComponent")
+min_enemy_speed = 200.0
+orbit_radius = 50.0
+attack_off_set = 70.0
+metadata/_custom_type_script = "uid://bxcngec2b54ck"
+
+[node name="BarrierComponent" parent="." unique_id=273738030 instance=ExtResource("4_tbmxp")]
+
+[node name="HealthComponent" type="Node" parent="." unique_id=211707698]
+script = ExtResource("4_u0kmr")
+metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
+
+[node name="RebounceBehaviorComponent" type="Node" parent="." unique_id=2101783790 node_paths=PackedStringArray("hurt_box_component")]
+script = ExtResource("5_tbmxp")
+hurt_box_component = NodePath("../HurtboxComponent")
+knockback_standard_force = 300.0
+bounce_force = 30.0
+metadata/_custom_type_script = "uid://dirog1u42u7vt"
+
+[node name="EnemyDeathComponent" type="Node" parent="." unique_id=1196014694 node_paths=PackedStringArray("enemy", "animated_sprite_2d", "health_component")]
+script = ExtResource("6_ynq40")
+enemy = NodePath("..")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://p85gg66bqnm8"
+
+[node name="WhiteHitEffect" type="Node" parent="." unique_id=2136230589 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
+script = ExtResource("7_2g56d")
+animated_sprite = NodePath("../AnimatedSprite2D")
+hurt_box = NodePath("../HurtboxComponent")
+metadata/_custom_type_script = "uid://c1thi6r2w1nda"
+
+[node name="FSM" type="Node" parent="." unique_id=1301221559 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("8_gu734")
+initial_state = NodePath("EnemyChaseState")
+metadata/_custom_type_script = "uid://qx8pxlfrqqeh"
+
+[node name="EnemyChaseState" type="Node" parent="FSM" unique_id=1596510397 node_paths=PackedStringArray("after_state", "navigation_component")]
+script = ExtResource("10_tbmxp")
+after_state = NodePath("../EnemyOrbitStructureState")
+navigation_component = NodePath("../../EnemyNavigationComponent")
+metadata/_custom_type_script = "uid://dyl4bktkec1w0"
+
+[node name="EnemyOrbitStructureState" type="Node" parent="FSM" unique_id=1132340084 node_paths=PackedStringArray("navigation_component", "rebounce_behavior_component")]
+script = ExtResource("11_ynq40")
+navigation_component = NodePath("../../EnemyNavigationComponent")
+rebounce_behavior_component = NodePath("../../RebounceBehaviorComponent")
+orbit_speed = 1.0

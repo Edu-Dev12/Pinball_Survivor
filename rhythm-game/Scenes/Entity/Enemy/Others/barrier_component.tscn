@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://v0xdc008teow"]
+
+[ext_resource type="Script" uid="uid://ismy0c31h4ob" path="res://Scripts/Entity/Enemy/Others/barrier_component.gd" id="1_nmdj6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o1g8r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gu734"]
+radius = 5.9917984
+height = 37.998783
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q2yd4"]
+radius = 6.0
+height = 25.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nmdj6"]
+radius = 6.0
+
+[node name="BarrierComponent" type="Node2D" unique_id=273738030 node_paths=PackedStringArray("pivot", "body")]
+script = ExtResource("1_nmdj6")
+pivot = NodePath("Pivot")
+body = NodePath("Pivot/StaticBody2D")
+orbit_speed = 4.0
+
+[node name="Pivot" type="Marker2D" parent="." unique_id=608442270]
+position = Vector2(35, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Pivot" unique_id=1948620932]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot/StaticBody2D" unique_id=1542186737]
+rotation = -1.5714879
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_o1g8r")
+
+[node name="Collision1" type="CollisionShape2D" parent="Pivot/StaticBody2D" unique_id=1532689514]
+position = Vector2(0, -4.5474735e-13)
+rotation = 0.008012271
+shape = SubResource("CapsuleShape2D_gu734")
+
+[node name="Collision2" type="CollisionShape2D" parent="Pivot/StaticBody2D" unique_id=2056376487]
+position = Vector2(-4, -18.000002)
+rotation = -0.70216566
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_q2yd4")
+
+[node name="Collision3" type="CollisionShape2D" parent="Pivot/StaticBody2D" unique_id=57093077]
+position = Vector2(-17, -28)
+rotation = 2.0943952
+shape = SubResource("CapsuleShape2D_nmdj6")
+
+[node name="Collision4" type="CollisionShape2D" parent="Pivot/StaticBody2D" unique_id=1480443683]
+position = Vector2(-4.000001, 18.000002)
+rotation = 0.6981317
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_q2yd4")
+
+[node name="Collision5" type="CollisionShape2D" parent="Pivot/StaticBody2D" unique_id=817308509]
+position = Vector2(-17, 27.999998)
+rotation = -2.0943952
+shape = SubResource("CapsuleShape2D_nmdj6")

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c0x055v7lojwu" path="res://Scenes/Entity/Enemy/General/chase_robot.tscn" id="8_mt3j2"]
 [ext_resource type="PackedScene" uid="uid://cjvyrpcpob77s" path="res://Scenes/Entity/Enemy/General/ranged_robot.tscn" id="9_mt3j2"]
 [ext_resource type="PackedScene" uid="uid://25sxyhdpt47y" path="res://Scenes/Environment/Spawner/boss_spawner.tscn" id="9_q2tg5"]
+[ext_resource type="PackedScene" uid="uid://482gmqekuy21" path="res://Scenes/Entity/Enemy/General/tank_robot.tscn" id="12_akeww"]
 
 [sub_resource type="Resource" id="Resource_fvaf1"]
 script = ExtResource("6_c458c")
@@ -189,8 +190,8 @@ metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_srl2u"]
 script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 12
+enemy_type = ExtResource("12_akeww")
+quantity = 2
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
 [sub_resource type="Resource" id="Resource_4snqv"]
@@ -246,6 +247,7 @@ position = Vector2(180, 150)
 boss_to_spawn = ExtResource("2_4snqv")
 
 [node name="Structures" type="Node2D" parent="." unique_id=1233858462]
+position = Vector2(0, 1)
 
 [node name="Bumper" parent="Structures" unique_id=1580442525 instance=ExtResource("6_uoico")]
 position = Vector2(565, 300)
