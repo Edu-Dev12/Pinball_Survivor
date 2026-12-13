@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ckt023mhc4d4d"]
+
+[ext_resource type="Script" uid="uid://c2clc0um6cupv" path="res://Scripts/Environment/Spawner/boss_wave_spawner.gd" id="1_0r1ji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edn02"]
+size = Vector2(100, 100)
+
+[node name="BossWaveSpawner" type="Area2D" unique_id=568859415 node_paths=PackedStringArray("collision_shape") groups=["Spawner"]]
+script = ExtResource("1_0r1ji")
+collision_shape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=687358155]
+shape = SubResource("RectangleShape2D_edn02")

@@ -258,7 +258,7 @@ waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_4snqv"), SubResourc
 zone_size = Vector2(50, 300)
 
 [node name="BossSpawner" parent="Enemies" unique_id=603247444 instance=ExtResource("9_q2tg5")]
-position = Vector2(155, 150)
+position = Vector2(180, 150)
 boss_to_spawn = ExtResource("2_4snqv")
 
 [node name="Structures" type="Node2D" parent="." unique_id=1233858462]

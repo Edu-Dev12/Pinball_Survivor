@@ -12,10 +12,16 @@
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="6_6fkno"]
 [ext_resource type="PackedScene" uid="uid://dlsfpaiiacyim" path="res://Scenes/Effects/hit_effect.tscn" id="7_57g3f"]
 [ext_resource type="Script" uid="uid://bvkt1n1tetopp" path="res://Scripts/Entity/FSM/States/Boss/boss_idling.gd" id="7_trbu4"]
+[ext_resource type="Script" uid="uid://c4jl11v3ndkde" path="res://Resource/Enemy/wave_data.gd" id="8_b84h7"]
 [ext_resource type="Script" uid="uid://b6rep5mr8lt6k" path="res://Scripts/Entity/FSM/States/Boss/boss_fighting.gd" id="8_ra502"]
+[ext_resource type="Script" uid="uid://svqn7y4t103m" path="res://Resource/Enemy/enemy_to_spawn_data.gd" id="9_svrwt"]
+[ext_resource type="PackedScene" uid="uid://dssk46d0vkivi" path="res://Scenes/Entity/Enemy/General/explosive_robot.tscn" id="10_evjgm"]
 [ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="11_bml7t"]
+[ext_resource type="PackedScene" uid="uid://c0x055v7lojwu" path="res://Scenes/Entity/Enemy/General/chase_robot.tscn" id="11_fk7cg"]
+[ext_resource type="PackedScene" uid="uid://ckt023mhc4d4d" path="res://Scenes/Environment/Spawner/boss_wave_spawner.tscn" id="12_evjgm"]
 [ext_resource type="Script" uid="uid://bwalxg3elnj63" path="res://Resource/FSM/state_chance_data.gd" id="13_6f68d"]
 [ext_resource type="Script" uid="uid://cmgxvsaj8dof1" path="res://Scripts/Entity/FSM/States/Boss/run_over.gd" id="13_54n7g"]
+[ext_resource type="Script" uid="uid://bj1xjce2lntu2" path="res://Scripts/Entity/FSM/States/Boss/spawn_minions.gd" id="22_svrwt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vytt3"]
 radius = 100.0
@@ -29,16 +35,43 @@ height = 873.3333
 radius = 143.33333
 height = 633.3333
 
+[sub_resource type="Resource" id="Resource_meh6u"]
+script = ExtResource("9_svrwt")
+enemy_type = ExtResource("10_evjgm")
+quantity = 9
+metadata/_custom_type_script = "uid://svqn7y4t103m"
+
+[sub_resource type="Resource" id="Resource_aqokt"]
+script = ExtResource("9_svrwt")
+enemy_type = ExtResource("11_fk7cg")
+quantity = 1
+metadata/_custom_type_script = "uid://svqn7y4t103m"
+
+[sub_resource type="Resource" id="Resource_o1mu7"]
+script = ExtResource("8_b84h7")
+spawn_interval_enemies = 1.0
+spawn_interval_groups = 10.0
+time_to_next_wave = 0.0
+wave_time = 10.0
+enemies_to_spawn = Array[ExtResource("9_svrwt")]([SubResource("Resource_meh6u"), SubResource("Resource_aqokt")])
+metadata/_custom_type_script = "uid://c4jl11v3ndkde"
+
 [sub_resource type="Resource" id="Resource_54n7g"]
 script = ExtResource("13_6f68d")
 state_path = NodePath("../RunOver")
-chance = 100.0
+chance = 60.0
+metadata/_custom_type_script = "uid://bwalxg3elnj63"
+
+[sub_resource type="Resource" id="Resource_svrwt"]
+script = ExtResource("13_6f68d")
+state_path = NodePath("../SpawnMinions")
+chance = 40.0
 metadata/_custom_type_script = "uid://bwalxg3elnj63"
 
 [node name="BossOVNI" type="CharacterBody2D" unique_id=2109643780 node_paths=PackedStringArray("animated_sprite_2d", "hurtbox") groups=["Boss", "Enemy"]]
 scale = Vector2(0.3, 0.3)
 collision_layer = 8
-collision_mask = 73
+collision_mask = 65
 motion_mode = 1
 script = ExtResource("1_eh146")
 animated_sprite_2d = NodePath("AnimatedSprite2D")
@@ -78,6 +111,12 @@ metadata/_custom_type_script = "uid://nd4ko4vpkdi3"
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_okwah")
 debug_color = Color(0.9954062, 0, 0.21373373, 0.41960785)
+
+[node name="BossWaveSpawner" parent="." unique_id=64677677 instance=ExtResource("12_evjgm")]
+position = Vector2(0, 200)
+enabled = false
+loop_after_all_waves = true
+waves = Array[ExtResource("8_b84h7")]([SubResource("Resource_o1mu7")])
 
 [node name="HPBarComponent" parent="." unique_id=734155304 node_paths=PackedStringArray("health_component") instance=ExtResource("3_57g3f")]
 anchors_preset = 0
@@ -126,10 +165,15 @@ after_idle_state = NodePath("../BossFighting")
 
 [node name="BossFighting" type="Node" parent="FSM" unique_id=623250890]
 script = ExtResource("8_ra502")
-weighted_states = Array[ExtResource("13_6f68d")]([SubResource("Resource_54n7g")])
+weighted_states = Array[ExtResource("13_6f68d")]([SubResource("Resource_54n7g"), SubResource("Resource_svrwt")])
 rest_time = 2.0
 
 [node name="RunOver" type="Node" parent="FSM" unique_id=1236627211 node_paths=PackedStringArray("after_idle_state")]
 script = ExtResource("13_54n7g")
 after_idle_state = NodePath("../BossFighting")
 run_over_duration = 15.0
+
+[node name="SpawnMinions" type="Node" parent="FSM" unique_id=1980027243 node_paths=PackedStringArray("after_idle_state", "spawner")]
+script = ExtResource("22_svrwt")
+after_idle_state = NodePath("../BossFighting")
+spawner = NodePath("../../BossWaveSpawner")
