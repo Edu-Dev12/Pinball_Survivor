@@ -12,17 +12,19 @@
 [ext_resource type="PackedScene" uid="uid://dlsfpaiiacyim" path="res://Scenes/Effects/hit_effect.tscn" id="7_ya8rc"]
 [ext_resource type="Script" uid="uid://be4sxaq4mu3hc" path="res://Resource/Effects/score_effect.gd" id="8_o5mwg"]
 [ext_resource type="PackedScene" uid="uid://bhq7ci643e2yj" path="res://Scenes/Effects/base_score_effect.tscn" id="9_4ata3"]
-[ext_resource type="PackedScene" uid="uid://u116yfkbse07" path="res://Scenes/Effects/dead_body_effect.tscn" id="11_aj5c2"]
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="12_igqgm"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="13_4ata3"]
+[ext_resource type="PackedScene" uid="uid://bowbmh657g02c" path="res://Scenes/Effects/green_particle_effect.tscn" id="13_o875d"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="16_kai2k"]
+[ext_resource type="Script" uid="uid://rachp3n6nffb" path="res://Scripts/Animation/range_robot_animation.gd" id="18_841w4"]
 [ext_resource type="Script" uid="uid://cnvmn1bf01mwf" path="res://Scripts/Entity/FSM/States/RangedRobot/enemy_shoot_state.gd" id="18_o875d"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2q4t3"]
+radius = 15.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yq865"]
-radius = 16.0
-height = 40.0
+radius = 22.0
+height = 44.0
 
 [sub_resource type="Resource" id="Resource_jkmb8"]
 script = ExtResource("7_lo8pl")
@@ -37,19 +39,142 @@ metadata/_custom_type_script = "uid://be4sxaq4mu3hc"
 [sub_resource type="Resource" id="Resource_1b15t"]
 script = ExtResource("12_igqgm")
 use_direction = true
-use_sprite = true
-use_scale = true
-effect_scene = ExtResource("11_aj5c2")
+effect_scene = ExtResource("13_o875d")
 metadata/_custom_type_script = "uid://c4jv6sqdkonri"
+
+[sub_resource type="Animation" id="Animation_o875d"]
+resource_name = "charge"
+loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"charge", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_841w4"]
+resource_name = "chase"
+loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"chase", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_4l016"]
+resource_name = "shoot"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"shoot", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RangeRobotAnimation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [false],
+"method": &"set_shooting"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r5d3y"]
+_data = {
+&"charge": SubResource("Animation_o875d"),
+&"chase": SubResource("Animation_841w4"),
+&"shoot": SubResource("Animation_4l016")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o875d"]
+animation = &"charge"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_841w4"]
+animation = &"chase"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4l016"]
+animation = &"shoot"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r5d3y"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ejf6w"]
+advance_mode = 2
+advance_expression = "!is_chasing and !is_shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tn7rl"]
+advance_mode = 2
+advance_expression = "is_shooting
+"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1e85h"]
+advance_mode = 2
+advance_expression = "!is_chasing and !is_shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_juxyo"]
+advance_mode = 2
+advance_expression = "is_chasing and !is_shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_smk7w"]
+advance_mode = 2
+advance_expression = "is_chasing and !is_shooting"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ff707"]
+advance_mode = 2
+advance_expression = "!is_chasing and is_shooting"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_o875d"]
+states/Start/position = Vector2(195, 100)
+states/charge/node = SubResource("AnimationNodeAnimation_o875d")
+states/charge/position = Vector2(564, 27)
+states/chase/node = SubResource("AnimationNodeAnimation_841w4")
+states/chase/position = Vector2(334, 100)
+states/shoot/node = SubResource("AnimationNodeAnimation_4l016")
+states/shoot/position = Vector2(553, 199)
+transitions = ["Start", "chase", SubResource("AnimationNodeStateMachineTransition_r5d3y"), "chase", "charge", SubResource("AnimationNodeStateMachineTransition_ejf6w"), "charge", "shoot", SubResource("AnimationNodeStateMachineTransition_tn7rl"), "shoot", "charge", SubResource("AnimationNodeStateMachineTransition_1e85h"), "charge", "chase", SubResource("AnimationNodeStateMachineTransition_juxyo"), "shoot", "chase", SubResource("AnimationNodeStateMachineTransition_smk7w"), "chase", "shoot", SubResource("AnimationNodeStateMachineTransition_ff707")]
+graph_offset = Vector2(-63, -74)
 
 [node name="RangedRobot" type="CharacterBody2D" unique_id=784210407]
 collision_layer = 8
 collision_mask = 73
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1173669566]
-modulate = Color(1, 1, 0.24313726, 1)
-scale = Vector2(0.175, 0.175)
+scale = Vector2(0.55, 0.55)
 sprite_frames = ExtResource("1_ncmdr")
+animation = &"charge"
+autoplay = "chase"
+offset = Vector2(0, -13.69)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=722189245]
 shape = SubResource("CapsuleShape2D_2q4t3")
@@ -119,3 +244,18 @@ metadata/_custom_type_script = "uid://dyl4bktkec1w0"
 script = ExtResource("18_o875d")
 navigation_component = NodePath("../../EnemyNavigationComponent")
 shoot_timer_interval = 3.5
+
+[node name="Animation" type="Node" parent="." unique_id=355871418]
+
+[node name="RangeRobotAnimation" type="Node" parent="Animation" unique_id=90121524 node_paths=PackedStringArray("animatedSprite2D", "characterBody2D")]
+script = ExtResource("18_841w4")
+animatedSprite2D = NodePath("../../AnimatedSprite2D")
+characterBody2D = NodePath("../..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Animation" unique_id=1731949486]
+libraries/ = SubResource("AnimationLibrary_r5d3y")
+
+[node name="AnimationTree" type="AnimationTree" parent="Animation" unique_id=1105931052]
+tree_root = SubResource("AnimationNodeStateMachine_o875d")
+advance_expression_base_node = NodePath("../RangeRobotAnimation")
+anim_player = NodePath("../AnimationPlayer")

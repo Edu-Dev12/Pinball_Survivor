@@ -54,9 +54,8 @@ func apply_bounce(target: Node2D) -> void:
 	target = check_rigid_body(target)
 	if target is RigidBody2D:
 		
-		if target.get_parent() is PlayerBody and target.get_parent().passThroughControllerComponent and target.get_parent().passThroughControllerComponent.pass_through_enabled:
-			if can_pass_through:
-				pass_through(target.get_parent())
+		if can_pass_through and target.get_parent() is PlayerBody and target.get_parent().passThroughControllerComponent and target.get_parent().passThroughControllerComponent.pass_through_enabled:
+			pass_through(target.get_parent())
 		else:
 			rigidbody_bounce(target)
 

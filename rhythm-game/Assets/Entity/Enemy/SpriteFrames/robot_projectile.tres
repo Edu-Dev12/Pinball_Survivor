@@ -1,14 +1,60 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://c6if73kecgtmy"]
 
-[ext_resource type="Texture2D" uid="uid://by6wa2ghwntw6" path="res://Assets/Icon/pinball_image.png" id="1_se6ex"]
+[ext_resource type="Texture2D" uid="uid://bnlwss7myfasp" path="res://Assets/Entity/Enemy/Others/ranger_projectile_spritesheet.png" id="1_se6ex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnxbp"]
+atlas = ExtResource("1_se6ex")
+region = Rect2(0, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7arm"]
+atlas = ExtResource("1_se6ex")
+region = Rect2(289, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26dwy"]
+atlas = ExtResource("1_se6ex")
+region = Rect2(578, 0, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oelwo"]
+atlas = ExtResource("1_se6ex")
+region = Rect2(0, 205, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kesjg"]
+atlas = ExtResource("1_se6ex")
+region = Rect2(289, 205, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw08h"]
+atlas = ExtResource("1_se6ex")
+region = Rect2(578, 205, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6a1h"]
+atlas = ExtResource("1_se6ex")
+region = Rect2(0, 410, 289, 205)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_se6ex")
+"texture": SubResource("AtlasTexture_hnxbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7arm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26dwy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oelwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kesjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw08h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6a1h")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 8.0
 }]

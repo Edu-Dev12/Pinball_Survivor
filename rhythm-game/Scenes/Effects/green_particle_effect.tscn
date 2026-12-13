@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bowbmh657g02c"]
+
+[ext_resource type="Script" uid="uid://dbdr32yt6u6v0" path="res://Scripts/Effects/green_particle_effect.gd" id="1_ehqv7"]
+[ext_resource type="Texture2D" uid="uid://c2qvq5mynqy41" path="res://Assets/Effects/ranged_pecas_spritesheet.png" id="1_rwar6"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ehqv7"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_1761b"]
+_data = [Vector2(0.007905133, 1), 0.0, 0.0, 0, 0, Vector2(0.78656125, 0.8260869), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_i2oxg"]
+curve = SubResource("Curve_1761b")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_o0qne"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+spread = 30.0
+initial_velocity_min = 120.0
+initial_velocity_max = 200.0
+angular_velocity_min = 336.77
+angular_velocity_max = 336.77
+gravity = Vector3(0, 9, 0)
+scale_min = 0.5
+scale_max = 0.5
+alpha_curve = SubResource("CurveTexture_i2oxg")
+anim_offset_max = 1.0
+
+[node name="GreenParticleEffect" type="Node2D" unique_id=533672540]
+script = ExtResource("1_ehqv7")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=438957232]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_ehqv7")
+emitting = false
+amount = 5
+texture = ExtResource("1_rwar6")
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_o0qne")

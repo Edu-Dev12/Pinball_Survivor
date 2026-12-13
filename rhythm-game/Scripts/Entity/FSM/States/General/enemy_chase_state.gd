@@ -1,11 +1,14 @@
 extends EnemyState
 class_name EnemyChaseState
 
+signal is_chasing(active: bool)
+
 @export var after_state: State
 @export var navigation_component: EnemyNavigationComponent
 @export var permanent_chase: bool = false
 
 func enter() -> void:
+	is_chasing.emit(true)
 	if navigation_component:
 		navigation_component.stop()
 		if not permanent_chase:
@@ -19,6 +22,7 @@ func physics_update(delta: float) -> void:
 		navigation_component.update_movement(delta)
 
 func exit() -> void:
+	is_chasing.emit(false)
 	if navigation_component and navigation_component.orbit_reached.is_connected(_on_orbit_reached):
 		navigation_component.orbit_reached.disconnect(_on_orbit_reached)
 	character.velocity = Vector2.ZERO

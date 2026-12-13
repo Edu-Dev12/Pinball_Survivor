@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://b348ieti1qlsg"]
+
+[ext_resource type="Script" uid="uid://dpnf1p3jvdfwi" path="res://Scripts/Effects/robot_projectile_effect.gd" id="1_qjood"]
+[ext_resource type="Texture2D" uid="uid://bnlwss7myfasp" path="res://Assets/Entity/Enemy/Others/ranger_projectile_spritesheet.png" id="2_qjood"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ui3k2"]
+atlas = ExtResource("2_qjood")
+region = Rect2(289, 820, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjdp8"]
+atlas = ExtResource("2_qjood")
+region = Rect2(578, 820, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io6gc"]
+atlas = ExtResource("2_qjood")
+region = Rect2(0, 1025, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ma6xc"]
+atlas = ExtResource("2_qjood")
+region = Rect2(289, 1025, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqwpb"]
+atlas = ExtResource("2_qjood")
+region = Rect2(578, 1025, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_degaq"]
+atlas = ExtResource("2_qjood")
+region = Rect2(0, 1230, 289, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmj5v"]
+atlas = ExtResource("2_qjood")
+region = Rect2(289, 1230, 289, 205)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pv2mu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ui3k2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjdp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io6gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ma6xc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqwpb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_degaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmj5v")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="RobotProjectileEffect" type="Node2D" unique_id=282271805]
+script = ExtResource("1_qjood")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1299812566]
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_pv2mu")
+autoplay = "default"
+frame_progress = 1.0

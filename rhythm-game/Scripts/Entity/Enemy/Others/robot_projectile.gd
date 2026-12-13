@@ -7,6 +7,8 @@ extends CharacterBody2D
 var direction : Vector2 = Vector2.ZERO
 var is_moving : bool = false
 
+@export var effects: Array[EffectData]
+
 func _ready() -> void:
 	if hit_box:
 		hit_box.area_entered.connect(_on_hitbox_body_entered)
@@ -22,6 +24,12 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _on_hitbox_body_entered(_node: Node2D) -> void:
+	var context: Dictionary = {
+		"position": global_position,
+	}
+	
+	GlobalEffectManagers.spawn_effects(effects, context)
+	
 	projectile_struck()
 
 func projectile_struck() -> void:
