@@ -189,8 +189,8 @@ metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_srl2u"]
 script = ExtResource("6_c458c")
-enemy_type = ExtResource("8_mt3j2")
-quantity = 1
+enemy_type = ExtResource("7_mt3j2")
+quantity = 12
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
 [sub_resource type="Resource" id="Resource_4snqv"]
@@ -225,17 +225,18 @@ position = Vector2(738, 225.00002)
 
 [node name="LeftSpawner" parent="Enemies" unique_id=568859415 instance=ExtResource("4_knogg")]
 position = Vector2(-30, 220)
+enabled = false
 waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_akeww"), SubResource("Resource_q2tg5"), SubResource("Resource_nswyt"), SubResource("Resource_y7471"), SubResource("Resource_3a08j"), SubResource("Resource_v5chc")])
 zone_size = Vector2(50, 300)
 
 [node name="RightSpawner" parent="Enemies" unique_id=1235780487 instance=ExtResource("4_knogg")]
 position = Vector2(1180, 360)
+enabled = false
 waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_unuuj"), SubResource("Resource_uf8hr"), SubResource("Resource_axxus"), SubResource("Resource_3juip"), SubResource("Resource_0l7tl"), SubResource("Resource_8mq3q")])
 zone_size = Vector2(50, 300)
 
 [node name="SpawnerTest" parent="Enemies" unique_id=1039724828 instance=ExtResource("4_knogg")]
 position = Vector2(-30, 220)
-enabled = false
 loop_after_all_waves = true
 waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_4snqv")])
 zone_size = Vector2(50, 300)
