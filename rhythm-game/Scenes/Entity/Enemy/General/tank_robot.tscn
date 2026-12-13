@@ -3,14 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://0ltkrosjoiof" path="res://Assets/Entity/Enemy/skull007.png" id="1_48oly"]
 [ext_resource type="Script" uid="uid://csy647r8tv7w5" path="res://Scripts/Components/HurtboxComponents/hurtbox_component.gd" id="2_ymppw"]
 [ext_resource type="Script" uid="uid://bxcngec2b54ck" path="res://Scripts/Components/EnemyComponents/enemy_navigation_component.gd" id="3_7b7r8"]
-[ext_resource type="PackedScene" uid="uid://v0xdc008teow" path="res://Scenes/Entity/Enemy/Others/barrier_component.tscn" id="4_tbmxp"]
+[ext_resource type="PackedScene" uid="uid://dbfjpumw5jdm" path="res://Scenes/Entity/Enemy/Others/ring_shield_barrier_component.tscn" id="4_2g56d"]
 [ext_resource type="Script" uid="uid://clwsd3i4f8ndy" path="res://Scripts/Components/HealthComponents/health_component.gd" id="4_u0kmr"]
 [ext_resource type="Script" uid="uid://dirog1u42u7vt" path="res://Scripts/Components/BehaviorComponents/rebounce_behavior_component.gd" id="5_tbmxp"]
 [ext_resource type="Script" uid="uid://p85gg66bqnm8" path="res://Scripts/Components/EnemyComponents/enemy_death_component.gd" id="6_ynq40"]
 [ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="7_2g56d"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="8_gu734"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="10_tbmxp"]
-[ext_resource type="Script" uid="uid://wr5bhsw1p8b8" path="res://Scripts/Entity/FSM/States/enemy_orbit_structure_state.gd" id="11_ynq40"]
+[ext_resource type="Script" uid="uid://bxo4ayj2m0l3" path="res://Scripts/Entity/FSM/States/enemy_orbit_to_player_state.gd" id="12_2g56d"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_o1g8r"]
 animations = [{
@@ -57,12 +57,13 @@ max_speed = 1000.0
 script = ExtResource("3_7b7r8")
 enemy = NodePath("..")
 rebounce_behavior_component = NodePath("../RebounceBehaviorComponent")
-min_enemy_speed = 200.0
+max_enemy_speed = 300.0
+min_enemy_speed = 250.0
 orbit_radius = 50.0
-attack_off_set = 100.0
+attack_off_set = 80.0
 metadata/_custom_type_script = "uid://bxcngec2b54ck"
 
-[node name="BarrierComponent" parent="." unique_id=273738030 instance=ExtResource("4_tbmxp")]
+[node name="RingShieldBarrierComponent" parent="." unique_id=1998561600 instance=ExtResource("4_2g56d")]
 
 [node name="HealthComponent" type="Node" parent="." unique_id=211707698]
 script = ExtResource("4_u0kmr")
@@ -95,12 +96,11 @@ metadata/_custom_type_script = "uid://qx8pxlfrqqeh"
 
 [node name="EnemyChaseState" type="Node" parent="FSM" unique_id=1596510397 node_paths=PackedStringArray("after_state", "navigation_component")]
 script = ExtResource("10_tbmxp")
-after_state = NodePath("../EnemyOrbitStructureState")
+after_state = NodePath("../EnemyOrbitToPlayerState")
 navigation_component = NodePath("../../EnemyNavigationComponent")
 metadata/_custom_type_script = "uid://dyl4bktkec1w0"
 
-[node name="EnemyOrbitStructureState" type="Node" parent="FSM" unique_id=1132340084 node_paths=PackedStringArray("navigation_component", "rebounce_behavior_component")]
-script = ExtResource("11_ynq40")
+[node name="EnemyOrbitToPlayerState" type="Node" parent="FSM" unique_id=388367175 node_paths=PackedStringArray("navigation_component", "rebounce_behavior_component")]
+script = ExtResource("12_2g56d")
 navigation_component = NodePath("../../EnemyNavigationComponent")
 rebounce_behavior_component = NodePath("../../RebounceBehaviorComponent")
-orbit_speed = 2.0

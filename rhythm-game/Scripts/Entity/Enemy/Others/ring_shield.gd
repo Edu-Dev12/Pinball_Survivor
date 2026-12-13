@@ -9,7 +9,6 @@ var current_life: int
 
 func _ready() -> void:
 	current_life = max_life
-	
 	get_tree().create_timer(duration).timeout.connect(kill_ring)
 	
 func _ring_hitted(_body: Node2D) -> void:
