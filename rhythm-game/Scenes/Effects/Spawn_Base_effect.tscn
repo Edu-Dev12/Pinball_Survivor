@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://id1kcng3ix4r"]
+
+[ext_resource type="Script" uid="uid://c6w3fi433coy0" path="res://Scripts/Effects/spawn_base_effect.gd" id="1_gh04r"]
+[ext_resource type="Texture2D" uid="uid://c74e3spjxy3cn" path="res://Assets/Effects/masks for  particles/masks for  particles/9.png" id="1_ub5rv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oupla"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_gh04r"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.8968609, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_426oi"]
+curve = SubResource("Curve_gh04r")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pv2mu"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_426oi")
+color = Color(0.73300654, 0.8829914, 0.99999994, 1)
+
+[node name="SpawnBaseEffect" type="Node2D" unique_id=1275061594]
+script = ExtResource("1_gh04r")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1466048430]
+material = SubResource("CanvasItemMaterial_oupla")
+emitting = false
+amount = 1
+texture = ExtResource("1_ub5rv")
+lifetime = 0.3
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_pv2mu")

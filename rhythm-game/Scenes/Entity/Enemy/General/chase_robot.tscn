@@ -12,12 +12,24 @@
 [ext_resource type="Script" uid="uid://bbcfi1e602tuw" path="res://Resource/Effects/position_effect.gd" id="8_m7g07"]
 [ext_resource type="PackedScene" uid="uid://bhq7ci643e2yj" path="res://Scenes/Effects/base_score_effect.tscn" id="9_6px64"]
 [ext_resource type="Script" uid="uid://be4sxaq4mu3hc" path="res://Resource/Effects/score_effect.gd" id="10_2wjck"]
-[ext_resource type="PackedScene" uid="uid://u116yfkbse07" path="res://Scenes/Effects/dead_body_effect.tscn" id="11_cocbd"]
-[ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="12_kmjla"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="13_m3va4"]
+[ext_resource type="PackedScene" uid="uid://bl0ft3qvw2fkw" path="res://Scenes/Effects/shield_ring_explode_effect.tscn" id="14_0l7tl"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="16_akvnt"]
 [ext_resource type="PackedScene" uid="uid://dh2ji37fvicom" path="res://Scenes/Entity/Enemy/Others/ring_shield.tscn" id="16_x57ug"]
 [ext_resource type="Script" uid="uid://bmiwluniofhf3" path="res://Scripts/Animation/chase_robot_animation.gd" id="18_c3w8u"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hp23e"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_c3w8u"]
+offsets = PackedFloat32Array(0, 0.50442475)
+colors = PackedColorArray(0.28844166, 0.21891981, 0.362401, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pv2mu"]
+gradient = SubResource("Gradient_c3w8u")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c3w8u"]
 atlas = ExtResource("1_0l7tl")
@@ -100,29 +112,30 @@ script = ExtResource("10_2wjck")
 effect_scene = ExtResource("9_6px64")
 metadata/_custom_type_script = "uid://be4sxaq4mu3hc"
 
-[sub_resource type="Resource" id="Resource_1b15t"]
-script = ExtResource("12_kmjla")
-use_direction = true
-use_sprite = true
-use_scale = true
-effect_scene = ExtResource("11_cocbd")
-metadata/_custom_type_script = "uid://c4jv6sqdkonri"
-
 [sub_resource type="Resource" id="Resource_46ot4"]
 script = ExtResource("8_m7g07")
 effect_scene = ExtResource("16_x57ug")
+metadata/_custom_type_script = "uid://bbcfi1e602tuw"
+
+[sub_resource type="Resource" id="Resource_8j02x"]
+script = ExtResource("8_m7g07")
+effect_scene = ExtResource("14_0l7tl")
 metadata/_custom_type_script = "uid://bbcfi1e602tuw"
 
 [node name="ChaseRobot" type="CharacterBody2D" unique_id=784210407]
 collision_layer = 8
 collision_mask = 73
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=791214361]
+material = SubResource("CanvasItemMaterial_hp23e")
+texture = SubResource("GradientTexture2D_pv2mu")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=341786286]
+rotation = 0.10995574
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_pv2mu")
 autoplay = "default"
-frame_progress = 0.86761516
-flip_h = true
+frame_progress = 0.32023978
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=722189245]
 shape = SubResource("CapsuleShape2D_2q4t3")
@@ -171,7 +184,7 @@ script = ExtResource("5_xpk1k")
 enemy = NodePath("..")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
-effects = Array[ExtResource("6_x57ug")]([SubResource("Resource_jkmb8"), SubResource("Resource_gps8a"), SubResource("Resource_1b15t"), SubResource("Resource_46ot4")])
+effects = Array[ExtResource("6_x57ug")]([SubResource("Resource_jkmb8"), SubResource("Resource_gps8a"), SubResource("Resource_46ot4"), SubResource("Resource_8j02x")])
 metadata/_custom_type_script = "uid://p85gg66bqnm8"
 
 [node name="FSM" type="Node" parent="." unique_id=1617274669 node_paths=PackedStringArray("initial_state")]

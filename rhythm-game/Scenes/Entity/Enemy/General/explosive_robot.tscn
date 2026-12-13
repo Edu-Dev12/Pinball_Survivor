@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="16_td6jc"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="17_srl2u"]
 [ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="19_hvhef"]
+[ext_resource type="Script" uid="uid://h8a35bep8bk" path="res://Scripts/Animation/spawn_animation_effect.gd" id="20_4pp33"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rrj3t"]
 radius = 14.035668
@@ -239,3 +240,10 @@ root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_pv2mu")
 advance_expression_base_node = NodePath("../ExplosiveRobotAnimation")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="SpawnAnimationEffect" type="Node2D" parent="." unique_id=145851263 node_paths=PackedStringArray("characterBody", "animationSprite2D")]
+script = ExtResource("20_4pp33")
+characterBody = NodePath("..")
+animationSprite2D = NodePath("../AnimatedSprite2D")
+duration = 0.5
+metadata/_custom_type_script = "uid://h8a35bep8bk"

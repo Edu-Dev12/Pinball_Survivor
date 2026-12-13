@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://6cme64k5pcmd" path="res://Scenes/UI/hp_bar.tscn" id="7_avsp8"]
 [ext_resource type="Script" uid="uid://cgntmhvnp3yuv" path="res://Scripts/Components/StructureComponents/bumper_aoe_component.gd" id="7_b5jrd"]
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="7_lanh7"]
+[ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="11_lanh7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_550kq"]
 atlas = ExtResource("2_avsp8")
@@ -91,3 +92,10 @@ script = ExtResource("5_7vm0e")
 structure = NodePath("..")
 animatedSprite2D = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
+
+[node name="WhiteHitEffect" type="Node" parent="." unique_id=1179197791 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
+script = ExtResource("11_lanh7")
+animated_sprite = NodePath("../AnimatedSprite2D")
+hurt_box = NodePath("../HurtBoxComponent")
+hit_duration = 0.5
+metadata/_custom_type_script = "uid://c1thi6r2w1nda"
