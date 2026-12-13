@@ -52,13 +52,14 @@ debug_color = Color(0.99636346, 0, 0.19687605, 0.41960785)
 
 [node name="EnemyNavigationComponent" type="NavigationAgent2D" parent="." unique_id=284752994 node_paths=PackedStringArray("enemy", "rebounce_behavior_component")]
 avoidance_enabled = true
+radius = 30.0
 max_speed = 1000.0
 script = ExtResource("3_7b7r8")
 enemy = NodePath("..")
 rebounce_behavior_component = NodePath("../RebounceBehaviorComponent")
 min_enemy_speed = 200.0
 orbit_radius = 50.0
-attack_off_set = 70.0
+attack_off_set = 100.0
 metadata/_custom_type_script = "uid://bxcngec2b54ck"
 
 [node name="BarrierComponent" parent="." unique_id=273738030 instance=ExtResource("4_tbmxp")]
@@ -102,4 +103,4 @@ metadata/_custom_type_script = "uid://dyl4bktkec1w0"
 script = ExtResource("11_ynq40")
 navigation_component = NodePath("../../EnemyNavigationComponent")
 rebounce_behavior_component = NodePath("../../RebounceBehaviorComponent")
-orbit_speed = 1.0
+orbit_speed = 2.0
