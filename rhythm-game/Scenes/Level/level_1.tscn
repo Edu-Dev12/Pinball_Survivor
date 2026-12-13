@@ -189,13 +189,7 @@ metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_srl2u"]
 script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 2
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_hnohd"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("9_mt3j2")
+enemy_type = ExtResource("8_mt3j2")
 quantity = 1
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
@@ -203,18 +197,7 @@ metadata/_custom_type_script = "uid://svqn7y4t103m"
 script = ExtResource("6_d68a7")
 all_enemies_must_be_dead_to_finish = true
 wave_time = 5.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_srl2u"), SubResource("Resource_hnohd")])
-metadata/_custom_type_script = "uid://c4jl11v3ndkde"
-
-[sub_resource type="Resource" id="Resource_50v45"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("7_mt3j2")
-quantity = 4
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
-[sub_resource type="Resource" id="Resource_lrh7k"]
-script = ExtResource("6_d68a7")
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_50v45")])
+enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_srl2u")])
 metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_o1g8r"]
@@ -254,7 +237,7 @@ zone_size = Vector2(50, 300)
 position = Vector2(-30, 220)
 enabled = false
 loop_after_all_waves = true
-waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_4snqv"), SubResource("Resource_lrh7k")])
+waves = Array[ExtResource("6_d68a7")]([SubResource("Resource_4snqv")])
 zone_size = Vector2(50, 300)
 
 [node name="BossSpawner" parent="Enemies" unique_id=603247444 instance=ExtResource("9_q2tg5")]
