@@ -9,7 +9,6 @@ class_name MenuLevel
 
 func _ready() -> void:
 	Ui.disable_ui()
-	
 	start_run_button.pressed.connect(start_run)
 	credits_button.pressed.connect(credits_open)
 	credits_close_button.pressed.connect(credits_close)

@@ -1,19 +1,26 @@
 extends CanvasLayer
 
 @onready var ui: UI = $UIController/UI
+@onready var pause_panel: CenterContainer = $%PausePanel
+@onready var restart_run_button = $%RestartRun
+@onready var go_to_menu_button = $%GoToMenu
 
+var active : bool = true
 var current_health: int = 100
 var current_score: int = 0
 var current_time: int = 300
-
 var timer: Timer
 
 func _ready() -> void:
+	GlobalInputManager.use_pause.connect(ui_pause_menu)
+	restart_run_button.pressed.connect(restart_run)
+	go_to_menu_button.pressed.connect(go_to_menu)
 	restart_ui()
 
 func restart_ui() -> void:
 	if not self.visible:
 		self.visible = true
+	active = true
 	setup_timer()
 	set_player_health(0)
 	set_initial_time(0)
@@ -22,6 +29,7 @@ func restart_ui() -> void:
 
 func disable_ui():
 	stop_timer()
+	active = false
 	self.visible = false
 
 # --- PLAYER ---
@@ -80,6 +88,26 @@ func _on_timer_timeout() -> void:
 	if current_time <= 0:
 		stop_timer()
 		SignalManager.level_timer_ended.emit()
+
+# --- PAUSE MENU ---
+func ui_pause_menu():
+	if not active:
+		return
+	if pause_panel.visible == false:
+		stop_timer()
+		pause_panel.visible = true
+	else:
+		run_timer()
+		pause_panel.visible = false
+
+func restart_run():
+	Ui.restart_ui()
+	pause_panel.visible = false
+	SignalManager.next_level_reached.emit("level_1")
+
+func go_to_menu():
+	pause_panel.visible = false
+	SignalManager.next_level_reached.emit("menu")
 
 # --- AUXILIAR ---
 func kill_player() -> void:

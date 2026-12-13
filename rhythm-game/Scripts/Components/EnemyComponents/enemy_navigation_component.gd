@@ -30,7 +30,7 @@ func _ready() -> void:
 	define_speed() 
 
 func update_movement(_delta: float) -> void:
-	if not is_active or not enemy or not target or not is_instance_valid(target):
+	if not is_active or not enemy or not target or not is_instance_valid(target) or not can_process():
 		return
 		
 	if rebounce_behavior_component and rebounce_behavior_component.is_knockbacked():
@@ -61,11 +61,14 @@ func update_movement(_delta: float) -> void:
 			orbit_reached.emit()
 
 func _on_velocity_computed(safe_velocity: Vector2) -> void:
-	if not is_active:
+	if not is_active or not can_process():
 		return
-	if enemy:
-		enemy.velocity = safe_velocity
-		enemy.move_and_slide()
+	if not is_instance_valid(enemy) or not enemy.is_inside_tree():
+		return
+	if enemy.get_world_2d() == null or enemy.get_world_2d().space == RID():
+		return
+	enemy.velocity = safe_velocity
+	enemy.move_and_slide()
 
 func find_target() -> void:
 	if target_type == TARGET_TYPE.STRUCTURE:
@@ -74,7 +77,7 @@ func find_target() -> void:
 		if not is_chasing_player:
 			is_chasing_player = true
 			target = get_tree().get_first_node_in_group(Global.PLAYER_BODY_GROUP)
-			get_tree().create_timer(1, true, false, true).timeout.connect(find_player)
+			get_tree().create_timer(1, false, false, true).timeout.connect(find_player)
 
 func find_structure() -> void:
 	var structure_buffer = get_tree().get_nodes_in_group(Global.STRUCTURE_GROUP)
@@ -104,11 +107,11 @@ func find_structure() -> void:
 		target_position = target_offset_position
 
 func find_player() -> void:
-	if not is_active or not target or not is_instance_valid(target):
+	if not is_active or not target or not is_instance_valid(target) or not can_process():
 		is_chasing_player  = false
 		return
 	target_position = target.global_position
-	get_tree().create_timer(1, true, false, true).timeout.connect(find_player)
+	get_tree().create_timer(1, false, false, true).timeout.connect(find_player)
 
 func define_speed() -> void:
 	speed = randf_range(min_enemy_speed, max_enemy_speed)

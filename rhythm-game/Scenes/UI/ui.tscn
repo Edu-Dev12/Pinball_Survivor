@@ -141,3 +141,71 @@ theme_override_font_sizes/font_size = 25
 text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PausePanel" type="CenterContainer" parent="UIController" unique_id=417036351]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="UIController/PausePanel" unique_id=103228953]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UIController/PausePanel/PanelContainer" unique_id=454708680]
+layout_mode = 2
+color = Color(0.29803923, 0.4117647, 0.7882353, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="UIController/PausePanel/PanelContainer/ColorRect" unique_id=489102993]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 10
+
+[node name="OptionsLabel" type="Label" parent="UIController/PausePanel/PanelContainer/ColorRect/MarginContainer" unique_id=2109737797]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.045932345, 0.13592553, 0.37594855, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_ahcct")
+theme_override_font_sizes/font_size = 50
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="CenterContainer" parent="UIController/PausePanel/PanelContainer/ColorRect" unique_id=1289228512]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -39.0
+offset_right = 83.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UIController/PausePanel/PanelContainer/ColorRect/MarginContainer2" unique_id=995372837]
+layout_mode = 2
+alignment = 1
+
+[node name="RestartRun" type="Button" parent="UIController/PausePanel/PanelContainer/ColorRect/MarginContainer2/VBoxContainer" unique_id=1872819177]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_ahcct")
+theme_override_font_sizes/font_size = 20
+text = "Restart Run"
+
+[node name="GoToMenu" type="Button" parent="UIController/PausePanel/PanelContainer/ColorRect/MarginContainer2/VBoxContainer" unique_id=576497942]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ahcct")
+theme_override_font_sizes/font_size = 20
+text = "Back to menu"
