@@ -1,7 +1,23 @@
 [gd_scene format=3 uid="uid://c2f02pdv27swa"]
 
 [ext_resource type="Script" uid="uid://dfk0qhf7wk1mc" path="res://Scripts/Camera/game_camera.gd" id="1_f7m5w"]
+[ext_resource type="Script" uid="uid://ciquumf6sd0y2" path="res://Scripts/Components/Utils/camera_shake_component.gd" id="2_ibmdo"]
+[ext_resource type="Script" uid="uid://b05rdafeioa76" path="res://Scripts/Camera/camera_zoom_component.gd" id="3_qm3sy"]
+[ext_resource type="Script" uid="uid://7wo6qya36pyr" path="res://Scripts/Camera/camera_follow_player.gd" id="4_qm3sy"]
 
-[node name="GameCamera" type="Camera2D" unique_id=1832176273]
+[node name="GameCamera" type="Camera2D" unique_id=1832176273 node_paths=PackedStringArray("cameraShakeComponent", "cameraZoomComponent") groups=["Camera"]]
 physics_interpolation_mode = 2
 script = ExtResource("1_f7m5w")
+cameraShakeComponent = NodePath("CameraShakeComponent")
+cameraZoomComponent = NodePath("CameraZoomComponent")
+
+[node name="CameraShakeComponent" type="Node2D" parent="." unique_id=727579018 node_paths=PackedStringArray("camera")]
+script = ExtResource("2_ibmdo")
+max_shake = 3.0
+camera = NodePath("..")
+
+[node name="CameraZoomComponent" type="Node" parent="." unique_id=260564785]
+script = ExtResource("3_qm3sy")
+
+[node name="CameraFollowPlayer" type="Node" parent="." unique_id=1821518199]
+script = ExtResource("4_qm3sy")

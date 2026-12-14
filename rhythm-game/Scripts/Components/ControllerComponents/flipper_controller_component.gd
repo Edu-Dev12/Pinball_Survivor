@@ -8,6 +8,11 @@ class_name FlipperControllerComponent
 @export var flipperHitComponent: FlipperHitComponent
 @export var flipper: Flipper
 
+@export_group("Camera Zoom")
+@export var min_charge_zoom: float = 1.0
+@export var max_charge_zoom: float = 1.25
+@export var zoom_curve: Curve
+
 var flipper_charging: bool = false
 var can_use_flipper: bool = true
 
@@ -19,13 +24,30 @@ func update(input_direction: Vector2) -> void:
 		flipper_charging = true
 		flipperHitComponent.flipper_charge(input_direction)
 		
-		if flipperHitComponent.slow_motion_curve:
-			var current_charge_percent: float = remap(
+		var current_charge_percent: float = clampf(
+			remap(
 				flipperHitComponent.hit_force, 
 				flipperHitComponent.hit_min_charge, 
 				flipperHitComponent.hit_max_charge, 
 				0.0, 1.0
-			)
+			),
+			0.0, 1.0
+		)
+		
+		if zoom_curve:
+			var curve_progress: float = zoom_curve.sample(current_charge_percent)
+			var camera = get_tree().get_first_node_in_group(Global.CAMERA_GROUP)
+			if camera and camera.has_node("CameraZoomComponent"):
+				camera.cameraZoomComponent.add_zoom(
+					0.0,
+					1.0,
+					min_charge_zoom,
+					max_charge_zoom,
+					curve_progress,
+					true
+				)
+		
+		if flipperHitComponent.slow_motion_curve:
 			var target_scale: float = flipperHitComponent.slow_motion_curve.sample(current_charge_percent)
 			Engine.time_scale = target_scale
 			AudioServer.playback_speed_scale = target_scale
@@ -40,6 +62,10 @@ func update(input_direction: Vector2) -> void:
 		
 		Engine.time_scale = 1.0
 		AudioServer.playback_speed_scale = 1.0
+		
+		var camera = get_tree().get_first_node_in_group(Global.CAMERA_GROUP)
+		if camera and camera.has_node("CameraZoomComponent"):
+			camera.cameraZoomComponent.release_zoom()
 			
 		var attack_direction = inputControllerComponent.get_attack_direction()
 		

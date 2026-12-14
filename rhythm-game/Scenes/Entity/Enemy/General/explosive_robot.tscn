@@ -201,6 +201,7 @@ script = ExtResource("7_pcolw")
 enemy = NodePath("..")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
+score_value = 150
 effects = Array[ExtResource("12_h0rip")]([SubResource("Resource_ft3o8"), SubResource("Resource_h0rip"), SubResource("Resource_xol7p")])
 
 [node name="WhiteHitEffect" type="Node" parent="." unique_id=1867283644 node_paths=PackedStringArray("animated_sprite", "hurt_box")]

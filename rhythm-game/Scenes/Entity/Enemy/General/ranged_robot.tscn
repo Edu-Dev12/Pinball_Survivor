@@ -226,6 +226,7 @@ script = ExtResource("5_s00cv")
 enemy = NodePath("..")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
+score_value = 250
 effects = Array[ExtResource("6_x1pqg")]([SubResource("Resource_jkmb8"), SubResource("Resource_gps8a"), SubResource("Resource_1b15t")])
 metadata/_custom_type_script = "uid://p85gg66bqnm8"
 

@@ -44,8 +44,8 @@ trail_length = 40
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=269665496 groups=["Player_Body"]]
 scale = Vector2(1.0001864, 0.9976705)
-collision_layer = 3
-collision_mask = 67
+collision_layer = 2
+collision_mask = 65
 mass = 0.3
 physics_material_override = SubResource("PhysicsMaterial_bo1nx")
 gravity_scale = 0.0
@@ -94,7 +94,7 @@ scale = Vector2(1.0001863, 0.99767053)
 collision_layer = 4
 collision_mask = 32
 script = ExtResource("5_71stj")
-damage = 5
+damage = 4
 apply_ball_bounce = true
 metadata/_custom_type_script = "uid://nd4ko4vpkdi3"
 
