@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var ui: UI = $UIController/UI
 @onready var pause_panel: CenterContainer = $%PausePanel
+@onready var resume_button = $%Resume
 @onready var restart_run_button = $%RestartRun
 @onready var go_to_menu_button = $%GoToMenu
 
@@ -13,6 +14,7 @@ var timer: Timer
 
 func _ready() -> void:
 	GlobalInputManager.use_pause.connect(ui_pause_menu)
+	resume_button.pressed.connect(resume)
 	restart_run_button.pressed.connect(restart_run)
 	go_to_menu_button.pressed.connect(go_to_menu)
 	restart_ui()
@@ -99,6 +101,9 @@ func ui_pause_menu():
 	else:
 		run_timer()
 		pause_panel.visible = false
+
+func resume():
+	GlobalInputManager.use_pause.emit()
 
 func restart_run():
 	Ui.restart_ui()

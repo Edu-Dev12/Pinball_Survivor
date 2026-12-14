@@ -107,10 +107,11 @@ func find_structure() -> void:
 		target_position = target_offset_position
 
 func find_player() -> void:
-	if not is_active or not target or not is_instance_valid(target) or not can_process():
+	if not is_active or not target or not is_instance_valid(target):
 		is_chasing_player  = false
 		return
-	target_position = target.global_position
+	if can_process():
+		target_position = target.global_position
 	get_tree().create_timer(1, false, false, true).timeout.connect(find_player)
 
 func define_speed() -> void:
