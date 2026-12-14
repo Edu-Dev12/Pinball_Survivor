@@ -33,6 +33,7 @@ PlayerInfoManager="*uid://f3isy0d0srdx"
 
 [display]
 
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

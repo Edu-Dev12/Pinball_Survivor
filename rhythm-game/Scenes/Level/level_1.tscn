@@ -81,12 +81,13 @@ metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 [sub_resource type="Resource" id="Resource_o0ro1"]
 script = ExtResource("6_c458c")
 enemy_type = ExtResource("8_mt3j2")
-quantity = 3
+quantity = 1
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
 [sub_resource type="Resource" id="Resource_lrh7k"]
 script = ExtResource("6_c458c")
 enemy_type = ExtResource("7_mt3j2")
+quantity = 3
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
 [sub_resource type="Resource" id="Resource_3a08j"]
@@ -266,6 +267,3 @@ visible = false
 navigation_polygon = SubResource("NavigationPolygon_o1g8r")
 
 [node name="UI" parent="." unique_id=1821306393 instance=ExtResource("13_akeww")]
-
-[node name="TankRobot" parent="." unique_id=1794565976 instance=ExtResource("9_fvaf1")]
-position = Vector2(137, 144)

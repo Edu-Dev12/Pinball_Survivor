@@ -273,7 +273,6 @@ metadata/_custom_type_script = "uid://be75ofbvmjl6n"
 [node name="PassThroughControllerComponent" type="Node" parent="ControllerComponents" unique_id=1551789338 node_paths=PackedStringArray("flipper_hit_component")]
 script = ExtResource("11_wksao")
 flipper_hit_component = NodePath("../../MovementComponents/FlipperHitComponent")
-hit_stop_duration = 0.04
 active_color = Color(0, 4.8687005, 4.8687005, 1)
 
 [node name="MovementComponents" type="Node2D" parent="." unique_id=662177905]
