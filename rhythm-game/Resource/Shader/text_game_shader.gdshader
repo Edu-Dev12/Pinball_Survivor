@@ -1,53 +1,56 @@
 shader_type canvas_item;
 
-// Cores principais (mude aqui no Inspector para qualquer cor: verde, azul, laranja, etc.)
-uniform vec4 core_color : source_color = vec4(1.0, 0.65, 0.1, 1.0);
-uniform vec4 glow_color : source_color = vec4(1.0, 0.25, 0.0, 1.0);
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 
-// Controle de alcance e espalhamento do brilho
-uniform float glow_radius : hint_range(0.0, 30.0) = 12.0;
-uniform vec2 glow_stretch = vec2(1.0, 1.6); // Estica o glow verticalmente como no vidro do pinball
-uniform float glow_intensity : hint_range(0.0, 5.0) = 2.0;
-uniform float glow_softness : hint_range(0.5, 4.0) = 1.5; // Quanto menor, mais longe o brilho espalha
-uniform float core_intensity : hint_range(0.5, 3.0) = 1.2;
+// Cores do display (mude livremente no Inspector)
+uniform vec4 core_color : source_color = vec4(1.0, 0.75, 0.15, 1.0);
+uniform vec4 glow_color : source_color = vec4(1.0, 0.3, 0.0, 1.0);
 
-// Leve oscilação de energia
-uniform float flicker_speed : hint_range(0.0, 60.0) = 25.0;
-uniform float flicker_amount : hint_range(0.0, 0.2) = 0.03;
+// Alcance e espalhamento do brilho
+uniform float glow_radius : hint_range(0.0, 80.0) = 35.0;
+uniform vec2 glow_stretch = vec2(1.2, 1.8); // Espalha mais na vertical como reflexo de vidro
+uniform float glow_intensity : hint_range(0.0, 4.0) = 1.6;
+uniform float glow_falloff : hint_range(0.5, 3.0) = 1.2; // Menor = luz vai mais longe
+
+// Filtro para separar o número amarelo do quadrado escuro ao redor
+uniform float threshold : hint_range(0.1, 0.9) = 0.45;
+
+// Função que extrai só o núcleo claro do número
+float get_digit_mask(vec3 col) {
+	// Como o fundo e a borda da fonte são escuros/avermelhados,
+	// o canal verde (col.g) isola perfeitamente só o desenho do número
+	return smoothstep(threshold, threshold + 0.25, col.g);
+}
 
 void fragment() {
-	vec4 base_tex = texture(TEXTURE, UV);
+	vec4 bg = texture(screen_texture, SCREEN_UV);
+	float center_mask = get_digit_mask(bg.rgb);
 	
-	// Amostragem mais ampla (9x9) para espalhar o brilho suavemente sem falhas
-	float glow_alpha = 0.0;
+	// Amostragem ampla na tela inteira para espalhar o brilho sem cortes
+	float glow = 0.0;
 	float total_weight = 0.0;
-	vec2 step_size = (TEXTURE_PIXEL_SIZE * glow_radius * glow_stretch) / 4.0;
+	vec2 step_size = (SCREEN_PIXEL_SIZE * glow_radius * glow_stretch) / 5.0;
 	
-	for (float x = -4.0; x <= 4.0; x += 1.0) {
-		for (float y = -4.0; y <= 4.0; y += 1.0) {
-			float dist = length(vec2(x, y)) / 4.0;
+	for (float x = -5.0; x <= 5.0; x += 1.0) {
+		for (float y = -5.0; y <= 5.0; y += 1.0) {
+			float dist = length(vec2(x, y)) / 5.0;
 			if (dist <= 1.0) {
-				// Decaimento exponencial suave para o brilho ir bem longe
-				float weight = pow(1.0 - dist, glow_softness);
+				float weight = pow(1.0 - dist, glow_falloff);
 				vec2 offset = vec2(x, y) * step_size;
-				glow_alpha += texture(TEXTURE, UV + offset).a * weight;
+				vec3 sample_col = texture(screen_texture, SCREEN_UV + offset).rgb;
+				
+				glow += get_digit_mask(sample_col) * weight;
 				total_weight += weight;
 			}
 		}
 	}
 	
-	glow_alpha = clamp((glow_alpha / total_weight) * glow_intensity, 0.0, 1.0);
+	glow = (glow / total_weight) * glow_intensity;
 	
-	// Oscilação sutil de energia
-	float flicker = 1.0 - (sin(TIME * flicker_speed) * 0.5 + 0.5) * flicker_amount;
+	// Recolore o número e soma o brilho espalhado por cima do fundo
+	vec3 final_col = bg.rgb;
+	final_col = mix(final_col, core_color.rgb, center_mask);
+	final_col += glow_color.rgb * glow;
 	
-	// Ignora completamente a cor original da fonte e usa apenas o formato (alpha)
-	vec3 final_glow = glow_color.rgb * glow_alpha;
-	vec3 final_core = core_color.rgb * base_tex.a * core_intensity;
-	
-	// Soma o brilho externo com o núcleo colorido
-	vec3 final_rgb = (final_glow + final_core) * flicker;
-	float final_alpha = clamp(max(base_tex.a, glow_alpha), 0.0, 1.0);
-	
-	COLOR = vec4(final_rgb, final_alpha);
+	COLOR = vec4(final_col, 1.0);
 }

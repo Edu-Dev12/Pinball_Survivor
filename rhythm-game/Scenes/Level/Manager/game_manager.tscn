@@ -13,6 +13,7 @@ limit_right = 1152
 limit_bottom = 648
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=581918213]
+visible = false
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1635946885]
 offset_left = 11.0

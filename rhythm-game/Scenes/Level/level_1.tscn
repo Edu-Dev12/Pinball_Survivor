@@ -128,16 +128,10 @@ enemy_type = ExtResource("7_mt3j2")
 quantity = 5
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
-[sub_resource type="Resource" id="Resource_lrh7k"]
-script = ExtResource("6_c458c")
-enemy_type = ExtResource("9_fvaf1")
-quantity = 1
-metadata/_custom_type_script = "uid://svqn7y4t103m"
-
 [sub_resource type="Resource" id="Resource_uf8hr"]
 script = ExtResource("6_d68a7")
 wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_qs4fp"), SubResource("Resource_lrh7k")])
+enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_qs4fp")])
 metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_eqj4t"]

@@ -41,13 +41,14 @@ _data = [Vector2(0, 0.12396699), 0.0, 0.0, 0, 0, Vector2(0.3704319, 0.8937007), 
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_wfu16"]
-_data = [Vector2(0.0023255795, 1), 0.0, 4.268545, 0, 0, Vector2(0.4372093, 0.70689654), -5.2955575, -5.2955575, 0, 0, Vector2(0.62972975, 0.34931505), -1.1297208, -1.1297208, 0, 0, Vector2(0.85945946, 0.29452056), 0.0, 0.0, 0, 0, Vector2(1, 0.22602737), -2.376217, 0.0, 0, 0]
-point_count = 5
+_data = [Vector2(0.0023255795, 1), 0.0, 0.0, 0, 0, Vector2(0.39878237, 1), 0.0, 0.0, 0, 0, Vector2(0.4372093, 0.70689654), -5.2955575, -5.2955575, 0, 0, Vector2(0.622084, 0.2580645), -1.1297208, -1.1297208, 0, 0, Vector2(0.86780715, 0.1827957), 0.0, 0.0, 0, 0, Vector2(1, 0.08960575), -2.376217, 0.0, 0, 0]
+point_count = 6
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pv2mu"]
 radius = 8.061033
 
 [node name="Player" type="Node2D" unique_id=1636152561 node_paths=PackedStringArray("rigidBody2D", "passThroughControllerComponent", "flipperControllerComponent", "inputControllerComponent") groups=["Player"]]
+z_index = 1
 rotation = 0.0027932574
 script = ExtResource("1_tydqb")
 rigidBody2D = NodePath("RigidBody2D")
@@ -159,9 +160,9 @@ rigidBody2D = NodePath("../../RigidBody2D")
 
 [node name="FlipperHitComponent" type="Node" parent="MovementComponents" unique_id=1128045567 node_paths=PackedStringArray("customImpulsePhysic")]
 script = ExtResource("5_20bu7")
-hit_max_charge = 800.0
+hit_max_charge = 1000.0
 hit_min_charge = 60.0
-hit_charge_speed = 10.0
+hit_charge_speed = 9.0
 dynamic_force_percent = 100.0
 velocity_override_curve = SubResource("Curve_mcf8x")
 slow_motion_curve = SubResource("Curve_wfu16")
@@ -184,6 +185,7 @@ debug_color = Color(0.9939429, 0, 0.23695627, 0.41960785)
 
 [node name="PlayerStreakComponent" type="Node" parent="." unique_id=1941743159 groups=["Player_Streak"]]
 script = ExtResource("13_wfu16")
-streak_timeout = 0.5
+streak_timeout = 3.0
+max_streak = 40
 
 [editable path="VisualContainer/Flipper"]

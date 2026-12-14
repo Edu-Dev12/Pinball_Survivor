@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://482gmqekuy21"]
 
-[ext_resource type="Texture2D" uid="uid://0ltkrosjoiof" path="res://Assets/Entity/Enemy/skull007.png" id="1_48oly"]
+[ext_resource type="Texture2D" uid="uid://b6ws3erg4558n" path="res://Assets/Entity/Enemy/enemy_shield_spritesheet.png" id="1_ynq40"]
 [ext_resource type="Script" uid="uid://csy647r8tv7w5" path="res://Scripts/Components/HurtboxComponents/hurtbox_component.gd" id="2_ymppw"]
 [ext_resource type="Script" uid="uid://bxcngec2b54ck" path="res://Scripts/Components/EnemyComponents/enemy_navigation_component.gd" id="3_7b7r8"]
 [ext_resource type="PackedScene" uid="uid://dbfjpumw5jdm" path="res://Scenes/Entity/Enemy/Others/ring_shield_barrier_component.tscn" id="4_2g56d"]
@@ -11,16 +11,98 @@
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="8_gu734"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="10_tbmxp"]
 [ext_resource type="Script" uid="uid://bxo4ayj2m0l3" path="res://Scripts/Entity/FSM/States/enemy_orbit_to_player_state.gd" id="12_2g56d"]
+[ext_resource type="Script" uid="uid://cj2hx2u636uri" path="res://Scripts/Animation/tank_robot_animation.gd" id="12_gu734"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2g56d"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(0, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gu734"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(347, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljj10"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(694, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfej5"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(1041, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u015u"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(0, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpk1k"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(347, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x57ug"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(694, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akvnt"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(1041, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7g07"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(0, 492, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6px64"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(347, 492, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wjck"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(694, 492, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cocbd"]
+atlas = ExtResource("1_ynq40")
+region = Rect2(1041, 492, 347, 246)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_o1g8r"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_48oly")
+"texture": SubResource("AtlasTexture_2g56d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gu734")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ljj10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfej5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u015u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xpk1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x57ug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akvnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7g07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6px64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wjck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cocbd")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x50mg"]
@@ -34,7 +116,10 @@ collision_layer = 8
 collision_mask = 73
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=31541627]
+scale = Vector2(0.605, 0.605)
 sprite_frames = SubResource("SpriteFrames_o1g8r")
+autoplay = "default"
+frame_progress = 0.015308139
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1564355566]
 shape = SubResource("CircleShape2D_x50mg")
@@ -105,3 +190,10 @@ metadata/_custom_type_script = "uid://dyl4bktkec1w0"
 script = ExtResource("12_2g56d")
 navigation_component = NodePath("../../EnemyNavigationComponent")
 rebounce_behavior_component = NodePath("../../RebounceBehaviorComponent")
+
+[node name="Animation" type="Node" parent="." unique_id=747537918]
+
+[node name="TankRobotAnimation" type="Node" parent="Animation" unique_id=2134871820 node_paths=PackedStringArray("animatedSprite2D", "characterBody2D")]
+script = ExtResource("12_gu734")
+animatedSprite2D = NodePath("../../AnimatedSprite2D")
+characterBody2D = NodePath("../..")

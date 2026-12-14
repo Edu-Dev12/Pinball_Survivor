@@ -6,39 +6,47 @@
 [ext_resource type="FontFile" uid="uid://cbx6pfxt5p5vh" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="4_bhxso"]
 [ext_resource type="Texture2D" uid="uid://bbrgjbp3swjkd" path="res://Assets/UI/ui_pontuacao.png" id="5_0pgsb"]
 [ext_resource type="Texture2D" uid="uid://cny73ylqb5vyn" path="res://Assets/UI/ui_botao_normal.png" id="6_q6rob"]
+[ext_resource type="PackedScene" uid="uid://cbw3gol1gu6me" path="res://Scenes/UI/lamp.tscn" id="7_bhxso"]
 [ext_resource type="Texture2D" uid="uid://p8met8tqbsix" path="res://Assets/UI/ui_button_pressed.png" id="7_wkbk7"]
+[ext_resource type="Texture2D" uid="uid://uyxe77wbo1fe" path="res://Assets/UI/ui_tempo_transperent.png" id="8_mnd0w"]
+[ext_resource type="Texture2D" uid="uid://dhgc7nrimj8ph" path="res://Assets/UI/ui_pontuacao_transperent.png" id="9_bhxso"]
+[ext_resource type="Texture2D" uid="uid://dau1xhk7rhduo" path="res://Assets/UI/stickers-video-pinball.png" id="11_0pgsb"]
 
 [sub_resource type="FontVariation" id="FontVariation_ylxtk"]
 base_font = ExtResource("4_bhxso")
 
-[sub_resource type="FontVariation" id="FontVariation_ovilq"]
+[sub_resource type="FontVariation" id="FontVariation_pv2mu"]
 base_font = ExtResource("4_bhxso")
 
-[node name="UI" type="Node2D" unique_id=1821306393 groups=["Game_UI"]]
+[node name="UI" type="Node2D" unique_id=1821306393 node_paths=PackedStringArray("timer_countdown", "special_lamps") groups=["Game_UI"]]
 z_index = 10
 script = ExtResource("1_plf53")
+special_cooldown = 20.0
+timer_countdown = NodePath("Timer/TimerLabel")
+special_lamps = [NodePath("Special/Lamp"), NodePath("Special/Lamp2"), NodePath("Special/Lamp3"), NodePath("Special/Lamp4"), NodePath("Special/Lamp5"), NodePath("Special/Lamp6")]
+base_color_flash_speed = 2.0
+max_color_flash_speed = 10.0
 
 [node name="Timer" type="Control" parent="." unique_id=1349269283]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="TimerBackground" type="TextureRect" parent="Timer" unique_id=1297176540]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("2_p8jce")
 
 [node name="TimerLabel" type="Label" parent="Timer" unique_id=573954650]
-material = ExtResource("3_mnd0w")
 layout_mode = 0
 offset_left = 98.0
 offset_top = 533.0
 offset_right = 242.0
 offset_bottom = 601.0
-theme_override_colors/font_color = Color(0.92941177, 0.827451, 0.4627451, 1)
-theme_override_colors/font_shadow_color = Color(0.972549, 0.35686275, 0.31764707, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/shadow_outline_size = 2
@@ -53,39 +61,134 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="ScoreBackground" type="TextureRect" parent="Score" unique_id=1570813841]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("5_0pgsb")
 
-[node name="ScoreLabel" type="Label" parent="Score" unique_id=1294113819]
-modulate = Color(1, 1, 1, 0.69803923)
-material = ExtResource("3_mnd0w")
+[node name="ScoreLabel" type="Label" parent="Score" unique_id=168943625]
 layout_mode = 0
-offset_left = 295.0
+offset_left = 296.0
 offset_top = 558.0
-offset_right = 702.0
+offset_right = 693.0
 offset_bottom = 616.0
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_constants/shadow_outline_size = 2
-theme_override_fonts/font = SubResource("FontVariation_ovilq")
+theme_override_fonts/font = SubResource("FontVariation_ylxtk")
 theme_override_font_sizes/font_size = 32
-text = "000000"
-horizontal_alignment = 1
+text = "0000000"
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="SpecialButton" type="Control" parent="." unique_id=1848344133]
+[node name="ScoreComboLabel" type="RichTextLabel" parent="Score" unique_id=1381067688]
+layout_mode = 0
+offset_left = 308.0
+offset_top = 558.0
+offset_right = 693.0
+offset_bottom = 616.0
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/normal_font = SubResource("FontVariation_pv2mu")
+bbcode_enabled = true
+text = "x100"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Special" type="Control" parent="." unique_id=1848344133]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 940.0
 offset_top = 441.0
 offset_right = 980.0
 offset_bottom = 481.0
+mouse_filter = 2
 
-[node name="TextureButton" type="TextureButton" parent="SpecialButton" unique_id=651674597]
+[node name="SpecialButton" type="TextureButton" parent="Special" unique_id=651674597]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = -1.0
+offset_right = 209.0
+offset_bottom = 211.0
+toggle_mode = true
 texture_normal = ExtResource("6_q6rob")
 texture_pressed = ExtResource("7_wkbk7")
+metadata/_edit_use_anchors_ = true
+
+[node name="Lamp" parent="Special" unique_id=242551003 instance=ExtResource("7_bhxso")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 131.0
+offset_right = 44.0
+offset_bottom = 171.0
+
+[node name="Lamp2" parent="Special" unique_id=1037957975 instance=ExtResource("7_bhxso")]
+layout_mode = 0
+offset_left = -39.0
+offset_top = 133.0
+offset_right = 1.0
+offset_bottom = 173.0
+
+[node name="Lamp3" parent="Special" unique_id=646798542 instance=ExtResource("7_bhxso")]
+layout_mode = 0
+offset_left = -17.0
+offset_top = 82.0
+offset_right = 23.0
+offset_bottom = 122.0
+
+[node name="Lamp4" parent="Special" unique_id=2006470690 instance=ExtResource("7_bhxso")]
+layout_mode = 0
+offset_left = 123.0
+offset_top = -34.0
+offset_right = 163.0
+offset_bottom = 6.0
+
+[node name="Lamp5" parent="Special" unique_id=582615401 instance=ExtResource("7_bhxso")]
+layout_mode = 0
+offset_left = 163.0
+offset_top = -8.0
+offset_right = 203.0
+offset_bottom = 32.0
+
+[node name="Lamp6" parent="Special" unique_id=2121923595 instance=ExtResource("7_bhxso")]
+layout_mode = 0
+offset_left = 162.0
+offset_top = -64.0
+offset_right = 202.0
+offset_bottom = -24.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1536137526]
+material = ExtResource("3_mnd0w")
+offset_left = 294.0
+offset_top = 553.0
+offset_right = 703.0
+offset_bottom = 623.0
+mouse_filter = 2
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=188206225]
+material = ExtResource("3_mnd0w")
+offset_left = 97.0
+offset_top = 528.0
+offset_right = 245.0
+offset_bottom = 609.0
+mouse_filter = 2
+
+[node name="UiTempoTransperent" type="Sprite2D" parent="." unique_id=228115825]
+texture = ExtResource("8_mnd0w")
+centered = false
+
+[node name="UiPontuacaoTransperent" type="Sprite2D" parent="." unique_id=1632899722]
+texture = ExtResource("9_bhxso")
+centered = false
+
+[node name="StickersVideoPinball" type="Sprite2D" parent="." unique_id=441147567]
+modulate = Color(1, 1, 1, 0.76862746)
+position = Vector2(801, 586.99994)
+rotation = -0.22806923
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("11_0pgsb")

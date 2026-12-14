@@ -2,24 +2,113 @@
 
 [ext_resource type="Script" uid="uid://dgnkroefwpmpu" path="res://Scripts/Entity/Enemy/Others/ring_shield_barrier.gd" id="1_ago2p"]
 [ext_resource type="Script" uid="uid://40whe8vr2d5t" path="res://addons/donut_collision_polygon2D/donut_collision_polygon2D.gd" id="2_48a8l"]
-[ext_resource type="Texture2D" uid="uid://bmap38e2jv3w7" path="res://Assets/Effects/masks for  particles/masks for  particles/ring effect.png" id="3_h2c3v"]
+[ext_resource type="Texture2D" uid="uid://7bemr0ksqocf" path="res://Assets/Entity/Enemy/shield_enemy_spritesheet.png" id="3_ago2p"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fvaf1"]
-blend_mode = 1
+[sub_resource type="AtlasTexture" id="AtlasTexture_48a8l"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(0, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2c3v"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(347, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fiu4d"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(694, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1a3tq"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(1041, 0, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3jsk"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(0, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pj70x"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(347, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83slw"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(694, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urtll"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(1041, 246, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tumbf"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(0, 492, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbfhg"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(347, 492, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_we8rf"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(694, 492, 347, 246)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1kly"]
+atlas = ExtResource("3_ago2p")
+region = Rect2(1041, 492, 347, 246)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pv2mu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48a8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2c3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fiu4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1a3tq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3jsk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pj70x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83slw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urtll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tumbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbfhg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_we8rf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1kly")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [node name="RingShieldBarrierComponent" type="Node2D" unique_id=1998561600 node_paths=PackedStringArray("staticBody2D")]
 script = ExtResource("1_ago2p")
 staticBody2D = NodePath("StaticBody2D")
-max_life = 7
+max_life = 4
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=282917184]
 collision_mask = 0
 
 [node name="DonutCollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1072819786]
-polygon = PackedVector2Array(3.0615159e-15, -50, 15.4508505, -47.552826, 29.389263, -40.45085, 40.45085, -29.389263, 47.552826, -15.4508505, 50, 0, 47.552826, 15.4508505, 40.45085, 29.389263, 29.389263, 40.45085, 15.4508505, 47.552826, 3.0615159e-15, 50, -15.4508505, 47.552826, -29.389263, 40.45085, -40.45085, 29.389263, -47.552826, 15.4508505, -50, 6.1230318e-15, -47.552826, -15.4508505, -40.45085, -29.389263, -29.389263, -40.45085, -15.4508505, -47.552826, -9.184548e-15, -50, -5.5107286e-15, -30, -9.27051, -28.531696, -17.633556, -24.27051, -24.27051, -17.633556, -28.531696, -9.27051, -30, 3.673819e-15, -28.531696, 9.27051, -24.27051, 17.633556, -17.633556, 24.27051, -9.27051, 28.531696, 1.8369095e-15, 30, 9.27051, 28.531696, 17.633556, 24.27051, 24.27051, 17.633556, 28.531696, 9.27051, 30, 0, 28.531696, -9.27051, 24.27051, -17.633556, 17.633556, -24.27051, 9.27051, -28.531696, 1.8369095e-15, -30, 0.0001, -49.9999)
+polygon = PackedVector2Array(2.5676936e-15, -41.935, 12.958629, -39.882557, 24.648775, -33.92613, 33.92613, -24.648775, 39.882557, -12.958629, 41.935, 0, 39.882557, 12.958629, 33.92613, 24.648775, 24.648775, 33.92613, 12.958629, 39.882557, 2.5676936e-15, 41.935, -12.958629, 39.882557, -24.648775, 33.92613, -33.92613, 24.648775, -39.882557, 12.958629, -41.935, 5.135387e-15, -39.882557, -12.958629, -33.92613, -24.648775, -24.648775, -33.92613, -12.958629, -39.882557, -7.70308e-15, -41.935, -4.0641623e-15, -22.125, -6.8370013, -21.042126, -13.004748, -17.899502, -17.899502, -13.004748, -21.042126, -6.8370013, -22.125, 2.7094416e-15, -21.042126, 6.8370013, -17.899502, 13.004748, -13.004748, 17.899502, -6.8370013, 21.042126, 1.3547208e-15, 22.125, 6.8370013, 21.042126, 13.004748, 17.899502, 17.899502, 13.004748, 21.042126, 6.8370013, 22.125, 0, 21.042126, -6.8370013, 17.899502, -13.004748, 13.004748, -17.899502, 6.8370013, -21.042126, 1.3547208e-15, -22.125, 0.0001, -41.934902)
 script = ExtResource("2_48a8l")
-radius = 40.0
-width = 20.0
+radius = 32.03
+width = 19.81
 quality = 20
 metadata/_custom_type_script = "uid://40whe8vr2d5t"
 
@@ -34,10 +123,10 @@ width = 28.215
 quality = 14
 metadata/_custom_type_script = "uid://40whe8vr2d5t"
 
-[node name="RingEffect" type="Sprite2D" parent="." unique_id=1120610144]
-material = SubResource("CanvasItemMaterial_fvaf1")
-position = Vector2(8.34465e-06, -1.1920929e-06)
-scale = Vector2(0.24609374, 0.23828125)
-texture = ExtResource("3_h2c3v")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=79352531]
+scale = Vector2(0.38, 0.38)
+sprite_frames = SubResource("SpriteFrames_pv2mu")
+autoplay = "default"
+frame_progress = 0.48633927
 
 [connection signal="body_entered" from="Area2D" to="." method="_ring_hitted"]

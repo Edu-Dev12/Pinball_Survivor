@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cbw3gol1gu6me"]
+
+[ext_resource type="Texture2D" uid="uid://dn6qoc0rgxjjk" path="res://Assets/UI/ui_led_off.png" id="1_7crys"]
+[ext_resource type="Texture2D" uid="uid://8l8vtrdlgics" path="res://Assets/UI/ui_led_on.png" id="2_53d84"]
+
+[node name="Lamp" type="Control" unique_id=242551003]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -25.0
+offset_top = 103.0
+offset_right = 15.0
+offset_bottom = 143.0
+
+[node name="LampOff" type="TextureRect" parent="." unique_id=781302829]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_7crys")
+
+[node name="LampOn" type="TextureRect" parent="." unique_id=449832587]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_53d84")
