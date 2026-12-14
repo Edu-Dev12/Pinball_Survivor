@@ -12,8 +12,8 @@ _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_gfrdd"]
-offsets = PackedFloat32Array(0, 0.99250937)
-colors = PackedColorArray(1, 1, 1, 0, 1.1590506, 0, 0.1941597, 1)
+offsets = PackedFloat32Array(0, 0.23636363, 0.99250937)
+colors = PackedColorArray(1, 1, 1, 0, 1.0397316, 0.7501949, 0.798697, 0.24980508, 1.1590506, 0, 0.1941597, 1)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bo1nx"]
 bounce = 1.0
@@ -30,12 +30,13 @@ script = ExtResource("1_8vkhq")
 rigidBody2D = NodePath("RigidBody2D")
 launch_force = 600.0
 lifetime = 10.0
+fade_duration = 0.6
 metadata/is_importer_node = true
 
 [node name="Trail_Effect" type="Line2D" parent="." unique_id=948629411 node_paths=PackedStringArray("trail_target")]
-top_level = true
 width = 5.0
 width_curve = SubResource("Curve_gfrdd")
+default_color = Color(1, 1, 1, 0.29411766)
 gradient = SubResource("Gradient_gfrdd")
 joint_mode = 2
 script = ExtResource("1_7kj3r")

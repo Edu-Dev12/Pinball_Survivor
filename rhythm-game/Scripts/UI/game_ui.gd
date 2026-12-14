@@ -6,6 +6,10 @@ class_name GameUI
 @export var timer_countdown: Label
 @export var special_lamps: Array[Control] = []
 
+@export_group("Boss Time")
+@export var boss_time_color: Color = Color.YELLOW
+@export var boss_blink_interval: float = 0.35
+
 @export_group("Combo Label")
 @export var min_combo_font_size: int = 16
 @export var max_combo_font_size: int = 32
@@ -42,6 +46,8 @@ var _displayed_score: float = 0.0
 var _target_score: int = 0
 var _can_use_special: bool = true
 var _cooldown_tween: Tween
+var _boss_time_tween: Tween
+var _is_boss_time: bool = false
 var _player_streak: PlayerStreakComponent
 
 var _displayed_streak: float = 0.0
@@ -93,7 +99,6 @@ func _process_combo_visuals(delta: float) -> void:
 	_flash_intensity = move_toward(_flash_intensity, 0.0, delta * 5.0)
 	var base_color := Color.WHITE
 	
-	# Ciclo de cores próximo ao combo máximo
 	if _combo_ratio > color_start_ratio and _displayed_streak > 0.0 and not combo_colors.is_empty():
 		var color_intensity: float = clampf(remap(_combo_ratio, color_start_ratio, 1.0, 0.0, 1.0), 0.0, 1.0)
 		var flash_speed: float = lerpf(base_color_flash_speed, max_color_flash_speed, color_intensity)
@@ -103,7 +108,6 @@ func _process_combo_visuals(delta: float) -> void:
 	else:
 		_color_cycle_time = 0.0
 		
-	# Piscar vermelho de urgência quando o tempo do combo está acabando
 	if _target_streak > 0 and is_instance_valid(_player_streak) and _player_streak.streak_timer:
 		var time_left: float = _player_streak.streak_timer.time_left
 		if time_left > 0.0 and time_left <= urgency_warning_time:
@@ -111,7 +115,6 @@ func _process_combo_visuals(delta: float) -> void:
 			base_color = base_color.lerp(urgency_color, pulse * 0.85)
 			base_color.a = lerpf(0.45, 1.0, pulse)
 			
-	# Aplica o flash branco no momento do hit
 	combo_label.modulate = base_color.lerp(Color(2.0, 2.0, 2.0, 1.0), _flash_intensity)
 
 func _connect_streak_component() -> void:
@@ -182,9 +185,34 @@ func set_score(score: int) -> void:
 	_target_score = score
 
 func set_time(total_seconds: int) -> void:
+	if not timer_countdown:
+		return
+		
+	if total_seconds <= 0:
+		timer_countdown.text = "BOSS\nTIME"
+		if not _is_boss_time:
+			_is_boss_time = true
+			_start_boss_time_blink()
+		return
+		
+	if _is_boss_time:
+		_is_boss_time = false
+		if _boss_time_tween and _boss_time_tween.is_valid():
+			_boss_time_tween.kill()
+		timer_countdown.modulate = Color.WHITE
+		
 	var minutes := floori(total_seconds / 60.0)
 	var seconds := total_seconds % 60
 	timer_countdown.text = "%02d:%02d" % [minutes, seconds]
+
+func _start_boss_time_blink() -> void:
+	if _boss_time_tween and _boss_time_tween.is_valid():
+		_boss_time_tween.kill()
+		
+	timer_countdown.modulate = boss_time_color
+	_boss_time_tween = create_tween().set_loops()
+	_boss_time_tween.tween_property(timer_countdown, "modulate", Color.WHITE, boss_blink_interval)
+	_boss_time_tween.tween_property(timer_countdown, "modulate", boss_time_color, boss_blink_interval)
 
 func _on_special_button_pressed() -> void:
 	if not _can_use_special:

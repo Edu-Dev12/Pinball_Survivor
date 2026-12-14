@@ -24,6 +24,7 @@ script = ExtResource("1_plf53")
 special_cooldown = 20.0
 timer_countdown = NodePath("Timer/TimerLabel")
 special_lamps = [NodePath("Special/Lamp"), NodePath("Special/Lamp2"), NodePath("Special/Lamp3"), NodePath("Special/Lamp4"), NodePath("Special/Lamp5"), NodePath("Special/Lamp6")]
+boss_time_color = Color(0.9562854, 0.46499205, 9.62615e-07, 1)
 base_color_flash_speed = 2.0
 max_color_flash_speed = 10.0
 

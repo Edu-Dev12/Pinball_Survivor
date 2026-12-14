@@ -146,7 +146,7 @@ script = ExtResource("4_v2fdq")
 enemy = NodePath("..")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
-score_value = 5000
+score_value = 20000
 metadata/_custom_type_script = "uid://p85gg66bqnm8"
 
 [node name="WhiteHitEffect" type="Node" parent="." unique_id=1123934787 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
