@@ -6,7 +6,7 @@ class_name UI
 @onready var timer_countdown: Label = %TimerCountdown
 
 # --- PLAYER HP ---
-func set_player_health(health: int) -> void:
+func set_player_health(_health: int) -> void:
 	pass
 	#player_hp.text = str(health).pad_zeros(3)
 

@@ -10,15 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://dl56cslmn1pl7" path="res://Scenes/Environment/Structure/bumper.tscn" id="6_uoico"]
 [ext_resource type="PackedScene" uid="uid://dssk46d0vkivi" path="res://Scenes/Entity/Enemy/General/explosive_robot.tscn" id="7_mt3j2"]
 [ext_resource type="PackedScene" uid="uid://c0x055v7lojwu" path="res://Scenes/Entity/Enemy/General/chase_robot.tscn" id="8_mt3j2"]
+[ext_resource type="PackedScene" uid="uid://482gmqekuy21" path="res://Scenes/Entity/Enemy/General/tank_robot.tscn" id="9_fvaf1"]
 [ext_resource type="PackedScene" uid="uid://cjvyrpcpob77s" path="res://Scenes/Entity/Enemy/General/ranged_robot.tscn" id="9_mt3j2"]
 [ext_resource type="PackedScene" uid="uid://25sxyhdpt47y" path="res://Scenes/Environment/Spawner/boss_spawner.tscn" id="9_q2tg5"]
-[ext_resource type="Texture2D" uid="uid://dh8o0unmo738a" path="res://Assets/UI/ui_tempo.png" id="13_50v45"]
-[ext_resource type="Script" uid="uid://c4cjd16wnfll" path="res://Scripts/UI/game_ui.gd" id="13_lrh7k"]
-[ext_resource type="Texture2D" uid="uid://bbrgjbp3swjkd" path="res://Assets/UI/ui_pontuacao.png" id="14_lrh7k"]
-[ext_resource type="Texture2D" uid="uid://cny73ylqb5vyn" path="res://Assets/UI/ui_botao_normal.png" id="15_ia3c5"]
-[ext_resource type="Material" uid="uid://besxh4pp5biec" path="res://Resource/Material/normal_text.tres" id="15_qs4fp"]
-[ext_resource type="FontFile" uid="uid://cbx6pfxt5p5vh" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="15_unuuj"]
-[ext_resource type="Texture2D" uid="uid://p8met8tqbsix" path="res://Assets/UI/ui_button_pressed.png" id="16_unuuj"]
+[ext_resource type="PackedScene" uid="uid://4r5luoo41cif" path="res://Scenes/UI/game_ui.tscn" id="13_akeww"]
 
 [sub_resource type="Resource" id="Resource_fvaf1"]
 script = ExtResource("6_c458c")
@@ -39,10 +34,16 @@ enemy_type = ExtResource("7_mt3j2")
 quantity = 5
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
+[sub_resource type="Resource" id="Resource_50v45"]
+script = ExtResource("6_c458c")
+enemy_type = ExtResource("9_fvaf1")
+quantity = 1
+metadata/_custom_type_script = "uid://svqn7y4t103m"
+
 [sub_resource type="Resource" id="Resource_q2tg5"]
 script = ExtResource("6_d68a7")
 wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_ia3c5")])
+enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_ia3c5"), SubResource("Resource_50v45")])
 metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_dujba"]
@@ -127,10 +128,16 @@ enemy_type = ExtResource("7_mt3j2")
 quantity = 5
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
+[sub_resource type="Resource" id="Resource_lrh7k"]
+script = ExtResource("6_c458c")
+enemy_type = ExtResource("9_fvaf1")
+quantity = 1
+metadata/_custom_type_script = "uid://svqn7y4t103m"
+
 [sub_resource type="Resource" id="Resource_uf8hr"]
 script = ExtResource("6_d68a7")
 wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_qs4fp")])
+enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_qs4fp"), SubResource("Resource_lrh7k")])
 metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_eqj4t"]
@@ -188,10 +195,16 @@ enemy_type = ExtResource("9_mt3j2")
 quantity = 1
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
+[sub_resource type="Resource" id="Resource_hnohd"]
+script = ExtResource("6_c458c")
+enemy_type = ExtResource("9_fvaf1")
+quantity = 1
+metadata/_custom_type_script = "uid://svqn7y4t103m"
+
 [sub_resource type="Resource" id="Resource_8mq3q"]
 script = ExtResource("6_d68a7")
 wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_jyxs4"), SubResource("Resource_hd45x")])
+enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_jyxs4"), SubResource("Resource_hd45x"), SubResource("Resource_hnohd")])
 metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_o1g8r"]
@@ -200,12 +213,6 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32
 outlines = Array[PackedVector2Array]([PackedVector2Array(-55, -2, 1204, 2, 1210, 555, -57, 557)])
 source_geometry_mode = 2
 source_geometry_group_name = &"Structure"
-
-[sub_resource type="FontVariation" id="FontVariation_ylxtk"]
-base_font = ExtResource("15_unuuj")
-
-[sub_resource type="FontVariation" id="FontVariation_ovilq"]
-base_font = ExtResource("15_unuuj")
 
 [node name="Level_1" type="Node2D" unique_id=989795356 node_paths=PackedStringArray("level_map", "player", "enemies", "boss_spawner")]
 script = ExtResource("1_m5hwo")
@@ -237,7 +244,6 @@ zone_size = Vector2(50, 300)
 position = Vector2(-30, 220)
 enabled = false
 loop_after_all_waves = true
-waves = []
 zone_size = Vector2(50, 300)
 
 [node name="BossSpawner" parent="Enemies" unique_id=603247444 instance=ExtResource("9_q2tg5")]
@@ -260,78 +266,4 @@ position = Vector2(874, 169)
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_o1g8r")
 
-[node name="UI" type="Node2D" parent="." unique_id=755872441 groups=["Game_UI"]]
-z_index = 10
-script = ExtResource("13_lrh7k")
-
-[node name="Timer" type="Control" parent="UI" unique_id=985713227]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="TimerBackground" type="TextureRect" parent="UI/Timer" unique_id=825165956]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("13_50v45")
-
-[node name="TimerLabel" type="Label" parent="UI/Timer" unique_id=766447739]
-material = ExtResource("15_qs4fp")
-layout_mode = 0
-offset_left = 98.0
-offset_top = 533.0
-offset_right = 242.0
-offset_bottom = 601.0
-theme_override_colors/font_color = Color(0.92941177, 0.827451, 0.4627451, 1)
-theme_override_colors/font_shadow_color = Color(0.972549, 0.35686275, 0.31764707, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_outline_size = 2
-theme_override_fonts/font = SubResource("FontVariation_ylxtk")
-theme_override_font_sizes/font_size = 22
-text = "00:00"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Score" type="Control" parent="UI" unique_id=2144286580]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ScoreBackground" type="TextureRect" parent="UI/Score" unique_id=1818888835]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("14_lrh7k")
-
-[node name="ScoreLabel" type="Label" parent="UI/Score" unique_id=1275947213]
-modulate = Color(1, 1, 1, 0.69803923)
-material = ExtResource("15_qs4fp")
-layout_mode = 0
-offset_left = 295.0
-offset_top = 558.0
-offset_right = 702.0
-offset_bottom = 616.0
-theme_override_constants/shadow_outline_size = 2
-theme_override_fonts/font = SubResource("FontVariation_ovilq")
-theme_override_font_sizes/font_size = 32
-text = "000000"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SpecialButton" type="Control" parent="UI" unique_id=2060577857]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 940.0
-offset_top = 441.0
-offset_right = 980.0
-offset_bottom = 481.0
-
-[node name="TextureButton" type="TextureButton" parent="UI/SpecialButton" unique_id=604722489]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("15_ia3c5")
-texture_pressed = ExtResource("16_unuuj")
+[node name="UI" parent="." unique_id=1821306393 instance=ExtResource("13_akeww")]

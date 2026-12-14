@@ -6,10 +6,10 @@
 shader = ExtResource("1_lnprx")
 shader_parameter/core_color = Color(1, 0.95, 0.75, 1)
 shader_parameter/glow_color = Color(1, 0.4, 0.02, 1)
-shader_parameter/glow_radius = 7.6510003634225
+shader_parameter/glow_radius = 30.0
 shader_parameter/glow_stretch = Vector2(1, 1.6)
-shader_parameter/glow_intensity = 1.0430000495425
-shader_parameter/glow_softness = 1.5
-shader_parameter/core_intensity = 1.5380000255550001
+shader_parameter/glow_intensity = 5.0
+shader_parameter/glow_softness = 4.0
+shader_parameter/core_intensity = 0.7050000097375
 shader_parameter/flicker_speed = 60.0
 shader_parameter/flicker_amount = 0.0670000031825
