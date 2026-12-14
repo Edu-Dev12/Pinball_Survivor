@@ -3,7 +3,7 @@ class_name EnemyDeathComponent
 
 const DEAD_BODY_EFFECT = preload("uid://u116yfkbse07")
 
-@export var enemy: CharacterBody2D
+@export var enemy: Node2D
 @export var animated_sprite_2d: AnimatedSprite2D
 @export var health_component: HealthComponent
 @export var score_value : int = 100

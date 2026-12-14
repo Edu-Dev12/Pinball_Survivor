@@ -70,3 +70,10 @@ position = Vector2(-192.5, 7)
 shape = SubResource("RectangleShape2D_g7sdd")
 one_way_collision = true
 one_way_collision_direction = Vector2(-1, 0)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LeftWallCollision" unique_id=220555883]
+position = Vector2(-128.00003, -368.00003)
+rotation = 0.7853982
+shape = SubResource("RectangleShape2D_g7sdd")
+one_way_collision = true
+one_way_collision_direction = Vector2(-1, 0)

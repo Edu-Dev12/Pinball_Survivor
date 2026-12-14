@@ -10,7 +10,7 @@ var state_change_counter = 0
 
 func enter() -> void:
 	connect_target_death()
-	await get_tree().create_timer(shoot_timer_interval, true, false, true).timeout
+	await get_tree().create_timer(shoot_timer_interval, true, false, false).timeout
 	shoot_projectile(state_change_counter)
 
 func exit() -> void:
@@ -24,7 +24,7 @@ func shoot_projectile(current_state_change_counter: int) -> void:
 		projectile.global_position = character.global_position + Vector2(0, -25)
 		character.get_parent().add_child(projectile)
 		projectile.start_trajectory(navigation_component.target.global_position)
-		get_tree().create_timer(shoot_timer_interval, true, false, true).timeout.connect(shoot_projectile.bind(current_state_change_counter))
+		get_tree().create_timer(shoot_timer_interval, true, false, false).timeout.connect(shoot_projectile.bind(current_state_change_counter))
 
 func connect_target_death() -> void:
 	var component = navigation_component.target.get_node_or_null("HealthComponent")

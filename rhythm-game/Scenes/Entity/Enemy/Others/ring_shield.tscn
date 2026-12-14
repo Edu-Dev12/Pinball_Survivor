@@ -130,7 +130,7 @@ animations = [{
 [node name="RingShield" type="Node2D" unique_id=1998561600 node_paths=PackedStringArray("staticBody2D")]
 script = ExtResource("1_8j02x")
 staticBody2D = NodePath("StaticBody2D")
-max_life = 4
+max_life = 7
 duration = 3.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=282917184]

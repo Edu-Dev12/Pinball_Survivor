@@ -7,6 +7,7 @@ class_name RingShieldBarrier
 var current_life: int
 
 func _ready() -> void:
+	
 	current_life = max_life
 	
 func _ring_hitted(_body: Node2D) -> void:

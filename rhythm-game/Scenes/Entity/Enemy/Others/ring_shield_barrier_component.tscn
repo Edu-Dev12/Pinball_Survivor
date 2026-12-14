@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://dgnkroefwpmpu" path="res://Scripts/Entity/Enemy/Others/ring_shield_barrier.gd" id="1_ago2p"]
 [ext_resource type="Script" uid="uid://40whe8vr2d5t" path="res://addons/donut_collision_polygon2D/donut_collision_polygon2D.gd" id="2_48a8l"]
 [ext_resource type="Texture2D" uid="uid://7bemr0ksqocf" path="res://Assets/Entity/Enemy/shield_enemy_spritesheet.png" id="3_ago2p"]
+[ext_resource type="Script" uid="uid://clwsd3i4f8ndy" path="res://Scripts/Components/HealthComponents/health_component.gd" id="4_h2c3v"]
+[ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="5_fiu4d"]
+[ext_resource type="Script" uid="uid://csy647r8tv7w5" path="res://Scripts/Components/HurtboxComponents/hurtbox_component.gd" id="6_1a3tq"]
+[ext_resource type="Script" uid="uid://p85gg66bqnm8" path="res://Scripts/Components/EnemyComponents/enemy_death_component.gd" id="7_n3jsk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_48a8l"]
 atlas = ExtResource("3_ago2p")
@@ -96,12 +100,16 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_pv2mu"]
+radius = 54.00926
+
 [node name="RingShieldBarrierComponent" type="Node2D" unique_id=1998561600 node_paths=PackedStringArray("staticBody2D")]
 script = ExtResource("1_ago2p")
 staticBody2D = NodePath("StaticBody2D")
 max_life = 4
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=282917184]
+collision_layer = 64
 collision_mask = 0
 
 [node name="DonutCollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1072819786]
@@ -112,21 +120,37 @@ width = 19.81
 quality = 20
 metadata/_custom_type_script = "uid://40whe8vr2d5t"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=548535625]
-collision_mask = 2
-
-[node name="DonutCollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=422326430]
-polygon = PackedVector2Array(3.3130192e-15, -54.1075, 23.476362, -48.749172, 42.302948, -33.735474, 52.750908, -12.0400505, 52.750908, 12.0400505, 42.302948, 33.735474, 23.476362, 48.749172, 3.3130192e-15, 54.1075, -23.476362, 48.749172, -42.302948, 33.735474, -52.750908, 12.0400505, -52.750908, -12.0400505, -42.302948, -33.735474, -23.476362, -48.749172, -9.9390575e-15, -54.1075, -4.756218e-15, -25.8925, -11.234334, -23.328337, -20.243572, -16.14371, -25.24332, -5.7616234, -25.24332, 5.7616234, -20.243572, 16.14371, -11.234334, 23.328337, 1.585406e-15, 25.8925, 11.234334, 23.328337, 20.243572, 16.14371, 25.24332, 5.7616234, 25.24332, -5.7616234, 20.243572, -16.14371, 11.234334, -23.328337, 1.585406e-15, -25.8925, 0.0001, -54.1074)
-script = ExtResource("2_48a8l")
-radius = 40.0
-width = 28.215
-quality = 14
-metadata/_custom_type_script = "uid://40whe8vr2d5t"
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=79352531]
 scale = Vector2(0.38, 0.38)
 sprite_frames = SubResource("SpriteFrames_pv2mu")
 autoplay = "default"
 frame_progress = 0.48633927
 
-[connection signal="body_entered" from="Area2D" to="." method="_ring_hitted"]
+[node name="HealthComponent" type="Node" parent="." unique_id=856313877]
+script = ExtResource("4_h2c3v")
+max_health = 45
+metadata/_custom_type_script = "uid://clwsd3i4f8ndy"
+
+[node name="WhiteHitEffect" type="Node" parent="." unique_id=2144030309 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
+script = ExtResource("5_fiu4d")
+animated_sprite = NodePath("../AnimatedSprite2D")
+hurt_box = NodePath("../HurtboxComponent")
+metadata/_custom_type_script = "uid://c1thi6r2w1nda"
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=554218930 node_paths=PackedStringArray("health_component")]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("6_1a3tq")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://csy647r8tv7w5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=527886065]
+shape = SubResource("CircleShape2D_pv2mu")
+
+[node name="EnemyDeathComponent" type="Node" parent="." unique_id=656239791 node_paths=PackedStringArray("enemy", "animated_sprite_2d", "health_component")]
+script = ExtResource("7_n3jsk")
+enemy = NodePath("..")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
+health_component = NodePath("../HealthComponent")
+score_value = 10
+metadata/_custom_type_script = "uid://p85gg66bqnm8"

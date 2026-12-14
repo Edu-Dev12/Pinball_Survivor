@@ -7,6 +7,7 @@ extends EffectData
 @export var use_score: bool = false
 @export var use_sprite: bool = false
 @export var use_scale: bool = false
+@export var use_color: bool = false
 
 func setup(effect_node: Node2D, context: Dictionary) -> void:
 	super(effect_node, context)
@@ -25,3 +26,6 @@ func setup(effect_node: Node2D, context: Dictionary) -> void:
 			
 	if use_scale and context.has("scale"):
 		effect_node.effect_scale = context.get("scale")
+		
+	if use_color and context.has("color"):
+		effect_node.effect_color = context.get("color")

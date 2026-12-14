@@ -212,7 +212,7 @@ source_geometry_group_name = &"Structure"
 script = ExtResource("1_m5hwo")
 next_level = "run_over_level"
 level_map = NodePath("PinballMachine")
-level_initial_time_seconds = 60
+level_initial_time_seconds = 180
 player = NodePath("Player")
 enemies = NodePath("Enemies")
 boss_spawner = NodePath("Enemies/BossSpawner")
@@ -220,7 +220,7 @@ boss_spawner = NodePath("Enemies/BossSpawner")
 [node name="PinballMachine" parent="." unique_id=1384302898 instance=ExtResource("1_k541i")]
 
 [node name="Player" parent="." unique_id=288184236 instance=ExtResource("2_m5hwo")]
-position = Vector2(738, 225.00002)
+position = Vector2(195, 289)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1268715982]
 
@@ -261,3 +261,6 @@ visible = false
 navigation_polygon = SubResource("NavigationPolygon_o1g8r")
 
 [node name="UI" parent="." unique_id=1821306393 instance=ExtResource("13_akeww")]
+
+[node name="TankRobot" parent="." unique_id=1794565976 instance=ExtResource("9_fvaf1")]
+position = Vector2(137, 144)

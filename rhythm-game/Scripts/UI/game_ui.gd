@@ -6,6 +6,10 @@ class_name GameUI
 @export var timer_countdown: Label
 @export var special_lamps: Array[Control] = []
 
+@export_group("Special Lamps Blink")
+@export var special_active_duration: float = 1.5
+@export var lamp_blink_frequency: float = 8.0
+
 @export_group("Boss Time")
 @export var boss_time_color: Color = Color.YELLOW
 @export var boss_blink_interval: float = 0.35
@@ -82,7 +86,7 @@ func _process(delta: float) -> void:
 		_displayed_score = lerpf(_displayed_score, float(_target_score), score_lerp_speed * delta)
 		if absf(_target_score - _displayed_score) < 0.5:
 			_displayed_score = float(_target_score)
-		score_points.text = str(roundi(_displayed_score)).pad_zeros(6)
+		score_points.text = str(roundi(_displayed_score)).pad_zeros(7)
 		
 	_process_combo_decay(delta)
 	_process_combo_visuals(delta)
@@ -211,8 +215,11 @@ func _start_boss_time_blink() -> void:
 		
 	timer_countdown.modulate = boss_time_color
 	_boss_time_tween = create_tween().set_loops()
+	_boss_time_tween.set_ignore_time_scale(true)
 	_boss_time_tween.tween_property(timer_countdown, "modulate", Color.WHITE, boss_blink_interval)
 	_boss_time_tween.tween_property(timer_countdown, "modulate", boss_time_color, boss_blink_interval)
+
+
 
 func _on_special_button_pressed() -> void:
 	if not _can_use_special:
@@ -246,14 +253,33 @@ func _animate_lamps_cooldown() -> void:
 			continue
 		var lamp_on := lamp.get_node_or_null("LampOn") as CanvasItem
 		if lamp_on:
-			lamp_on.modulate.a = 0.0
 			lamp_ons.append(lamp_on)
 			
 	if lamp_ons.is_empty():
 		await get_tree().create_timer(special_cooldown).timeout
 		return
 		
-	var time_per_lamp: float = special_cooldown / float(lamp_ons.size())
+	var blink_duration: float = minf(special_active_duration, special_cooldown)
+	if blink_duration > 0.0 and lamp_blink_frequency > 0.0:
+		var elapsed: float = 0.0
+		while elapsed < blink_duration:
+			var wave: float = sin(elapsed * lamp_blink_frequency * TAU) * 0.5 + 0.5
+			var alpha_val: float = 1.0 if wave >= 0.5 else 0.0
+			for lamp_on in lamp_ons:
+				lamp_on.modulate.a = alpha_val
+			await get_tree().process_frame
+			elapsed += get_process_delta_time()
+			
+	var remaining_cooldown: float = maxf(special_cooldown - blink_duration, 0.0)
+	if remaining_cooldown <= 0.0:
+		for lamp_on in lamp_ons:
+			lamp_on.modulate.a = 1.0
+		return
+		
+	for lamp_on in lamp_ons:
+		lamp_on.modulate.a = 0.0
+		
+	var time_per_lamp: float = remaining_cooldown / float(lamp_ons.size())
 	_cooldown_tween = create_tween()
 	
 	for lamp_on in lamp_ons:

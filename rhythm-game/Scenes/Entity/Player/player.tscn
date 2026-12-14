@@ -5,10 +5,13 @@
 [ext_resource type="Script" uid="uid://b54ppp0tp2hr8" path="res://Scripts/Other/player_rigid_body.gd" id="2_078to"]
 [ext_resource type="Script" uid="uid://dtxg0841okwd2" path="res://Scripts/Components/CollisionComponents/collision_detector_component.gd" id="3_ox502"]
 [ext_resource type="Script" uid="uid://corcd5l7j5her" path="res://Scripts/Components/AnimationComponents/animation_speed_from_velocity_component.gd" id="4_20bu7"]
+[ext_resource type="Script" uid="uid://ccrb118msosru" path="res://Resource/Effects/base_effect.gd" id="4_oe0ut"]
 [ext_resource type="Script" uid="uid://cd8m0bngtah5w" path="res://Scripts/Components/ControllerComponents/input_controller_component.gd" id="4_rt8bh"]
+[ext_resource type="PackedScene" uid="uid://07xykpec56vx" path="res://Scenes/Effects/wall_hit_effect.tscn" id="5_2bhfk"]
 [ext_resource type="Script" uid="uid://b2f6c1qr6tjye" path="res://Scripts/Components/MovementComponent/flipper_hit_component.gd" id="5_20bu7"]
 [ext_resource type="Script" uid="uid://djajujxlt2f1l" path="res://Scripts/Effects/trail_effect.gd" id="5_gfrdd"]
 [ext_resource type="Script" uid="uid://dqx6kklg130k4" path="res://Scripts/Components/ControllerComponents/flipper_controller_component.gd" id="5_ox502"]
+[ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="6_r7wf7"]
 [ext_resource type="PackedScene" uid="uid://7jt3es052ni" path="res://Scenes/Environment/flipper.tscn" id="7_7lf8o"]
 [ext_resource type="SpriteFrames" uid="uid://00efdki45518" path="res://Assets/Entity/Player/SpriteFrames/player_sprite_frames.tres" id="7_ox502"]
 [ext_resource type="Script" uid="uid://db1l8o1gbostv" path="res://Scripts/Components/ControllerComponents/player_special_upgrade_component.gd" id="10_cjsg0"]
@@ -29,6 +32,13 @@ colors = PackedColorArray(1, 1, 1, 0, 0.3372549, 0.15294118, 0.32941177, 1)
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bo1nx"]
 bounce = 1.0
 
+[sub_resource type="Resource" id="Resource_qx38b"]
+script = ExtResource("6_r7wf7")
+use_direction = true
+use_scale = true
+effect_scene = ExtResource("5_2bhfk")
+metadata/_custom_type_script = "uid://c4jv6sqdkonri"
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_rm36b"]
 radius = 20.4988
 
@@ -45,7 +55,7 @@ _data = [Vector2(0.0023255795, 1), 0.0, 0.0, 0, 0, Vector2(0.39878237, 1), 0.0, 
 point_count = 6
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pv2mu"]
-radius = 8.061033
+radius = 8.998323
 
 [node name="Player" type="Node2D" unique_id=1636152561 node_paths=PackedStringArray("rigidBody2D", "passThroughControllerComponent", "flipperControllerComponent", "inputControllerComponent") groups=["Player"]]
 z_index = 1
@@ -76,6 +86,8 @@ gravity_scale = 0.0
 contact_monitor = true
 script = ExtResource("2_078to")
 player = NodePath("..")
+effects = Array[ExtResource("4_oe0ut")]([SubResource("Resource_qx38b")])
+max_effect_scale = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1630081939]
 scale = Vector2(0.3414182, 0.3394021)
@@ -162,7 +174,7 @@ rigidBody2D = NodePath("../../RigidBody2D")
 script = ExtResource("5_20bu7")
 hit_max_charge = 1000.0
 hit_min_charge = 60.0
-hit_charge_speed = 9.0
+hit_charge_speed = 7.0
 dynamic_force_percent = 100.0
 velocity_override_curve = SubResource("Curve_mcf8x")
 slow_motion_curve = SubResource("Curve_wfu16")
@@ -179,13 +191,12 @@ apply_ball_bounce = true
 metadata/_custom_type_script = "uid://nd4ko4vpkdi3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=284572767]
-position = Vector2(-0.9998098, 0.0027997755)
 shape = SubResource("CircleShape2D_pv2mu")
 debug_color = Color(0.9939429, 0, 0.23695627, 0.41960785)
 
 [node name="PlayerStreakComponent" type="Node" parent="." unique_id=1941743159 groups=["Player_Streak"]]
 script = ExtResource("13_wfu16")
-streak_timeout = 3.0
+streak_timeout = 2.5
 max_streak = 40
 
 [editable path="VisualContainer/Flipper"]
