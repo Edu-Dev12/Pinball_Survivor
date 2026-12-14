@@ -23,6 +23,7 @@ func _on_body_entered(body: Node2D) -> void:
 			camera.cameraShakeComponent.trigger_shake()
 
 func trigger_bumper_effect() -> void:
+	AudioManager.play_sound_effect(Global.SFX_BUMPER_COLLISION, "SFX", 0)
 	create_effects()
 	apply_aoe_push()
 	play_punch_tween()

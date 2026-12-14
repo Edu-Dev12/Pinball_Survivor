@@ -10,6 +10,7 @@ var player: PlayerBody
 var rigidBody2D: RigidBody2D
 
 func use_special(playerBody: PlayerBody, rigidBody: RigidBody2D) -> void:
+	AudioManager.play_sound_effect(Global.SFX_SPECIAL_PRESSED)
 	player = playerBody
 	rigidBody2D = rigidBody
 	

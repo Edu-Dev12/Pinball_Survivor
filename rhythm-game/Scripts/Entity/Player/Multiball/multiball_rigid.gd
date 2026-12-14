@@ -20,6 +20,9 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 				_on_wall_hit(hit_position, hit_normal, state.linear_velocity.length())
 
 func _on_wall_hit(hit_position: Vector2, hit_normal: Vector2, _current_speed: float) -> void:
+	
+	AudioManager.play_sound_effect(Global.SFX_WALL_COLLISION, "SFX", -25)
+	
 	var context: Dictionary = {
 		"position": hit_position,
 		"direction": hit_normal,

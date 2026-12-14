@@ -27,6 +27,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 func _on_wall_hit(hit_position: Vector2, hit_normal: Vector2, current_speed: float) -> void:
 	var max_spd: float = player.max_speed if player else 1200.0
 	
+	AudioManager.play_sound_effect(Global.SFX_WALL_COLLISION, "SFX", -10)
+	
 	var camera = get_tree().get_first_node_in_group(Global.CAMERA_GROUP)
 	if camera and camera.has_node("CameraShakeComponent"):
 		var shake_force: float = remap(current_speed, 0.0, max_spd, 0.4, 1.0)

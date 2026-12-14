@@ -2,35 +2,21 @@
 
 [ext_resource type="Script" uid="uid://sjdb0evhe8kt" path="res://Scripts/Environment/flipper.gd" id="1_8x31y"]
 [ext_resource type="Texture2D" uid="uid://cqo2evrrhm3j7" path="res://Assets/Entity/Player/FlipperSpritesheet.png" id="2_vjvvj"]
+[ext_resource type="Texture2D" uid="uid://4usxqennmxpn" path="res://Assets/Entity/Player/FlipperSpritesheet_melancia.png" id="3_i4m2j"]
 [ext_resource type="Script" uid="uid://rjw4n4dy8ycy" path="res://Scripts/Other/directional_line.gd" id="3_vjvvj"]
 [ext_resource type="Texture2D" uid="uid://cfo2my3r578n7" path="res://Assets/Entity/Player/mira.png" id="4_pgric"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8x31y"]
-atlas = ExtResource("2_vjvvj")
-region = Rect2(0, 0, 360, 270)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vjvvj"]
 atlas = ExtResource("2_vjvvj")
 region = Rect2(360, 0, 360, 270)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pgric"]
-atlas = ExtResource("2_vjvvj")
-region = Rect2(1080, 0, 360, 270)
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbqwb"]
+atlas = ExtResource("3_i4m2j")
+region = Rect2(360, 0, 360, 270)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pv2mu"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8x31y")
-}],
-"loop": 1,
-"name": &"charging",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vjvvj")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vjvvj")
 }],
@@ -40,17 +26,11 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8x31y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vjvvj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pgric")
+"texture": SubResource("AtlasTexture_xbqwb")
 }],
-"loop": 0,
-"name": &"release",
-"speed": 15.0
+"loop": 1,
+"name": &"pass_through",
+"speed": 5.0
 }]
 
 [node name="Flipper" type="Node2D" unique_id=380740414 node_paths=PackedStringArray("animated_sprite", "pivot")]
@@ -67,7 +47,9 @@ position = Vector2(63, 17)
 position = Vector2(-33, -3)
 scale = Vector2(0.49, 0.49)
 sprite_frames = SubResource("SpriteFrames_pv2mu")
-frame_progress = 0.17548491
+animation = &"pass_through"
+autoplay = "default"
+frame_progress = 0.7064475
 
 [node name="DirectionalLine" type="Line2D" parent="." unique_id=674420964]
 script = ExtResource("3_vjvvj")

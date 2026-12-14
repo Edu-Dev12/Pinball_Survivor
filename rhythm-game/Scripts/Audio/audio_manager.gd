@@ -1,27 +1,30 @@
 extends Node
 
-@onready var bgm_streamer := $BackgroundMusic
+@onready var bgm_streamer: AudioStreamPlayer = $BackgroundMusic
 
-var current_music_index := 0
-var musics := [
-]
+var current_music_index: int = 0
+var musics: Array[AudioStream] = []
 
 func _ready() -> void:
 	bgm_streamer.finished.connect(_on_music_finished)
 
-func change_current_music(music: AudioStream):
+func change_current_music(music: AudioStream, volume_db: float = 0.0) -> void:
 	bgm_streamer.stream = music
 	bgm_streamer.bus = "Music"
+	bgm_streamer.volume_db = volume_db
 	bgm_streamer.play()
 
-#Da play na musica atual da lista, possibilitando uma fila de musicas
-func play_current_music() -> void:
+func play_current_music(volume_db: float = 0.0) -> void:
 	if musics.is_empty():
 		return
 	
 	bgm_streamer.stream = musics[current_music_index]
 	bgm_streamer.bus = "Music"
+	bgm_streamer.volume_db = volume_db
 	bgm_streamer.play()
+
+func set_music_volume(volume_db: float) -> void:
+	bgm_streamer.volume_db = volume_db
 
 func _on_music_finished() -> void:
 	if musics.is_empty():
@@ -30,9 +33,9 @@ func _on_music_finished() -> void:
 	current_music_index += 1
 	if current_music_index >= musics.size():
 		current_music_index = 0
-	play_current_music()
+	play_current_music(bgm_streamer.volume_db)
 
-func stop_music():
+func stop_music() -> void:
 	bgm_streamer.stop()
 
 func play_sound_effect(stream: AudioStream, bus: String = "SFX", volume_db: float = 0.0, pitch_min: float = 0.90, pitch_max: float = 1.05) -> void:

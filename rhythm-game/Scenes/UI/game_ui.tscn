@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://c4cjd16wnfll" path="res://Scripts/UI/game_ui.gd" id="1_plf53"]
 [ext_resource type="Texture2D" uid="uid://dh8o0unmo738a" path="res://Assets/UI/ui_tempo.png" id="2_p8jce"]
+[ext_resource type="AudioStream" uid="uid://yv6bc1xd1hof" path="res://Audio/SFX/Combo/Cassino4.mp3" id="2_pwiya"]
+[ext_resource type="AudioStream" uid="uid://b5gmh5pt5t6g7" path="res://Audio/SFX/Combo/cassino.mp3" id="3_fd57w"]
 [ext_resource type="Material" uid="uid://besxh4pp5biec" path="res://Resource/Material/normal_text.tres" id="3_mnd0w"]
 [ext_resource type="FontFile" uid="uid://cbx6pfxt5p5vh" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="4_bhxso"]
+[ext_resource type="AudioStream" uid="uid://bypjuj8dk6011" path="res://Audio/SFX/Combo/cassino3.mp3" id="4_m2lyg"]
 [ext_resource type="Texture2D" uid="uid://bbrgjbp3swjkd" path="res://Assets/UI/ui_pontuacao.png" id="5_0pgsb"]
+[ext_resource type="AudioStream" uid="uid://vymt6wtq56ao" path="res://Audio/SFX/Combo/cassino2.mp3" id="5_llaam"]
 [ext_resource type="Texture2D" uid="uid://cny73ylqb5vyn" path="res://Assets/UI/ui_botao_normal.png" id="6_q6rob"]
 [ext_resource type="PackedScene" uid="uid://cbw3gol1gu6me" path="res://Scenes/UI/lamp.tscn" id="7_bhxso"]
 [ext_resource type="Texture2D" uid="uid://p8met8tqbsix" path="res://Assets/UI/ui_button_pressed.png" id="7_wkbk7"]
@@ -24,6 +28,12 @@ script = ExtResource("1_plf53")
 special_cooldown = 20.0
 timer_countdown = NodePath("Timer/TimerLabel")
 special_lamps = [NodePath("Special/Lamp"), NodePath("Special/Lamp2"), NodePath("Special/Lamp3"), NodePath("Special/Lamp4"), NodePath("Special/Lamp5"), NodePath("Special/Lamp6")]
+score_sound_interval = 0.1
+score_sound_volume_db = -25.0
+score_sound_pitch_min = 0.8
+score_sound_pitch_max = 1.2
+combo_milestone_sounds = Array[AudioStream]([ExtResource("2_pwiya"), ExtResource("3_fd57w"), ExtResource("4_m2lyg"), ExtResource("5_llaam")])
+combo_milestone_volume_db = -5.0
 special_active_duration = 10.0
 lamp_blink_frequency = 2.0
 boss_time_color = Color(0.9562854, 0.46499205, 9.62615e-07, 1)

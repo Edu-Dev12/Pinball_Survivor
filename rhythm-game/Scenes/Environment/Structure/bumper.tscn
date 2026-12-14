@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cgntmhvnp3yuv" path="res://Scripts/Components/StructureComponents/bumper_aoe_component.gd" id="7_b5jrd"]
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="7_lanh7"]
 [ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="11_lanh7"]
+[ext_resource type="Texture2D" uid="uid://b5hydetufnqcb" path="res://Assets/UI/ui_lifebar_front.png" id="13_h6ajm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_550kq"]
 atlas = ExtResource("2_avsp8")
@@ -83,9 +84,19 @@ script = ExtResource("1_oghan")
 max_health = 100
 
 [node name="HPBarComponent" parent="." unique_id=734155304 node_paths=PackedStringArray("health_component") instance=ExtResource("7_avsp8")]
-offset_top = -37.0
-offset_bottom = -32.0
+offset_left = -48.0
+offset_top = -52.0
+offset_right = 79.0
+offset_bottom = -20.0
 health_component = NodePath("../HealthComponent")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1368038897]
+offset_left = -47.0
+offset_top = -55.0
+offset_right = 80.0
+offset_bottom = -15.0
+scale = Vector2(0.73, 0.73)
+texture = ExtResource("13_h6ajm")
 
 [node name="StructureDeathComponent" type="Node" parent="." unique_id=2143347069 node_paths=PackedStringArray("structure", "animatedSprite2D", "health_component")]
 script = ExtResource("5_7vm0e")

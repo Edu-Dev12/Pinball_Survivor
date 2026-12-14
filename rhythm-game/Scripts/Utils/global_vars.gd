@@ -33,7 +33,15 @@ enum special_types {
 }
 
 # BGM
-const BGM_SPACE_CADET_PINBALL = preload("uid://dysdjipgntjs6")
+const BGM_MAIN_MUSIC = preload("uid://bxi3nml8e7c3u")
 
 # SFX
-const SFX_PINBALL_IMPACT_TEST = preload("uid://d1ossa0vx70me")
+const SFX_FLIPPER_WEAK_IMPACT = preload("uid://cf668cp68vqoh")
+const SFX_FLIPPER_HEAVY_IMPACT = preload("uid://c6ufj66xwf5hp")
+
+const SFX_POINT_UP = preload("uid://28tunui8pf2h")
+
+const SFX_WALL_COLLISION = preload("uid://bytw8pqgovtjc")
+const SFX_BUMPER_COLLISION = preload("uid://0u7t0xeti7y8")
+
+const SFX_SPECIAL_PRESSED = preload("uid://dpqg8rtl32ltv")

@@ -2,7 +2,7 @@ extends BaseLevel
 class_name Level1
 
 func _ready() -> void:
-	AudioManager.change_current_music(Global.BGM_SPACE_CADET_PINBALL)
+	AudioManager.change_current_music(Global.BGM_MAIN_MUSIC, -20)
 	GlobalInputManager.use_pause.connect(pause_and_unpause_game)
 	super()
 

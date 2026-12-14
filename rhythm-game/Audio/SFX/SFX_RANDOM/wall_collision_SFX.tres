@@ -1,0 +1,17 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bytw8pqgovtjc"]
+
+[ext_resource type="AudioStream" uid="uid://bae3ii6dcdhs2" path="res://Audio/SFX/Wall_Collision/sfx_ball_low_1.wav" id="1_sj0rw"]
+[ext_resource type="AudioStream" uid="uid://b4uce4x4hs2wl" path="res://Audio/SFX/Wall_Collision/sfx_ball_low_2.wav" id="2_8bjjr"]
+[ext_resource type="AudioStream" uid="uid://buei22opc226x" path="res://Audio/SFX/Wall_Collision/sfx_ball_low_3.wav" id="3_3r57v"]
+[ext_resource type="AudioStream" uid="uid://dcxenv4aoi5yr" path="res://Audio/SFX/Wall_Collision/sfx_ball_low_4.wav" id="4_4s53m"]
+[ext_resource type="AudioStream" uid="uid://3biu7xovqa5t" path="res://Audio/SFX/Wall_Collision/sfx_ball_low_5.wav" id="5_xti4q"]
+[ext_resource type="AudioStream" uid="uid://cqxjbqm3seu5x" path="res://Audio/SFX/Wall_Collision/sfx_ball_low_6.wav" id="6_1e8wu"]
+
+[resource]
+streams_count = 6
+stream_0/stream = ExtResource("1_sj0rw")
+stream_1/stream = ExtResource("2_8bjjr")
+stream_2/stream = ExtResource("3_3r57v")
+stream_3/stream = ExtResource("4_4s53m")
+stream_4/stream = ExtResource("5_xti4q")
+stream_5/stream = ExtResource("6_1e8wu")

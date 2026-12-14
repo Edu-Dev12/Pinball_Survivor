@@ -6,6 +6,16 @@ class_name GameUI
 @export var timer_countdown: Label
 @export var special_lamps: Array[Control] = []
 
+@export_group("Score Audio")
+@export var score_sound_interval: float = 0.05
+@export var score_sound_volume_db: float = -6.0
+@export var score_sound_pitch_min: float = 0.95
+@export var score_sound_pitch_max: float = 1.15
+
+@export_group("Combo Audio")
+@export var combo_milestone_sounds: Array[AudioStream] = []
+@export var combo_milestone_volume_db: float = 0.0
+
 @export_group("Special Lamps Blink")
 @export var special_active_duration: float = 1.5
 @export var lamp_blink_frequency: float = 8.0
@@ -48,6 +58,7 @@ class_name GameUI
 
 var _displayed_score: float = 0.0
 var _target_score: int = 0
+var _score_sound_timer: float = 0.0
 var _can_use_special: bool = true
 var _cooldown_tween: Tween
 var _boss_time_tween: Tween
@@ -82,14 +93,32 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(_player_streak):
 		_connect_streak_component()
 		
-	if roundi(_displayed_score) != _target_score:
+	_process_score_roll(delta)
+	_process_combo_decay(delta)
+	_process_combo_visuals(delta)
+
+func _process_score_roll(delta: float) -> void:
+	if _score_sound_timer > 0.0:
+		_score_sound_timer -= delta
+		
+	var previous_int_score: int = roundi(_displayed_score)
+	if previous_int_score != _target_score:
 		_displayed_score = lerpf(_displayed_score, float(_target_score), score_lerp_speed * delta)
 		if absf(_target_score - _displayed_score) < 0.5:
 			_displayed_score = float(_target_score)
-		score_points.text = str(roundi(_displayed_score)).pad_zeros(7)
+			
+		var current_int_score: int = roundi(_displayed_score)
+		score_points.text = str(current_int_score).pad_zeros(7)
 		
-	_process_combo_decay(delta)
-	_process_combo_visuals(delta)
+		if current_int_score > previous_int_score and _score_sound_timer <= 0.0:
+			_score_sound_timer = score_sound_interval
+			AudioManager.play_sound_effect(
+				Global.SFX_POINT_UP,
+				"SFX",
+				score_sound_volume_db,
+				score_sound_pitch_min,
+				score_sound_pitch_max
+			)
 
 func _process_combo_decay(delta: float) -> void:
 	if _target_streak == 0 and _displayed_streak > 0.0:
@@ -143,6 +172,17 @@ func _on_streak_updated(current_streak: int, max_streak: int) -> void:
 		_render_combo_text(current_streak)
 		if increased:
 			_trigger_combo_punch()
+			_play_combo_milestone_sound(current_streak)
+
+func _play_combo_milestone_sound(streak: int) -> void:
+	if combo_milestone_sounds.is_empty() or streak % 10 != 0:
+		return
+		
+	var index: int = (streak / 10) - 1
+	if index >= 0 and index < combo_milestone_sounds.size():
+		var sound: AudioStream = combo_milestone_sounds[index]
+		if sound:
+			AudioManager.play_sound_effect(sound, "SFX", combo_milestone_volume_db, 1.0, 1.0)
 
 func _on_streak_ended() -> void:
 	_target_streak = 0
@@ -218,8 +258,6 @@ func _start_boss_time_blink() -> void:
 	_boss_time_tween.set_ignore_time_scale(true)
 	_boss_time_tween.tween_property(timer_countdown, "modulate", Color.WHITE, boss_blink_interval)
 	_boss_time_tween.tween_property(timer_countdown, "modulate", boss_time_color, boss_blink_interval)
-
-
 
 func _on_special_button_pressed() -> void:
 	if not _can_use_special:

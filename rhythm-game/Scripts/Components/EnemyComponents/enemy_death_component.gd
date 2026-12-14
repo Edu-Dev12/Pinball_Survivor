@@ -10,12 +10,22 @@ const DEAD_BODY_EFFECT = preload("uid://u116yfkbse07")
 
 @export var effects: Array[EffectData]
 
+@export_group("Audio")
+@export var death_sound: AudioStream
+@export var volume_death_sound: float
+@export var low_pitch: float = 0.95
+@export var high_pitch: float = 1.05
+
+
 var final_score: int = 0
 
 func _ready() -> void:
 	health_component.died.connect(death)
 
 func death() -> void:
+	if death_sound:
+		AudioManager.play_sound_effect(death_sound,"SFX" ,volume_death_sound, low_pitch, high_pitch)
+
 	animated_sprite_2d.set_deferred("visible", false)
 	calculate_final_score()
 	Ui.add_score(final_score)

@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="12_igqgm"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="13_4ata3"]
 [ext_resource type="PackedScene" uid="uid://bowbmh657g02c" path="res://Scenes/Effects/green_particle_effect.tscn" id="13_o875d"]
+[ext_resource type="AudioStream" uid="uid://fvedn37qstu7" path="res://Audio/SFX/SFX_RANDOM/enemy_dying.tres" id="15_841w4"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="16_kai2k"]
 [ext_resource type="Script" uid="uid://rachp3n6nffb" path="res://Scripts/Animation/range_robot_animation.gd" id="18_841w4"]
 [ext_resource type="Script" uid="uid://cnvmn1bf01mwf" path="res://Scripts/Entity/FSM/States/RangedRobot/enemy_shoot_state.gd" id="18_o875d"]
@@ -228,6 +229,8 @@ animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
 score_value = 250
 effects = Array[ExtResource("6_x1pqg")]([SubResource("Resource_jkmb8"), SubResource("Resource_gps8a"), SubResource("Resource_1b15t")])
+death_sound = ExtResource("15_841w4")
+volume_death_sound = -8.0
 metadata/_custom_type_script = "uid://p85gg66bqnm8"
 
 [node name="FSM" type="Node" parent="." unique_id=1617274669 node_paths=PackedStringArray("initial_state")]

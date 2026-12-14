@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://fvedn37qstu7"]
+
+[ext_resource type="AudioStream" uid="uid://bmnenhnla0qt7" path="res://Audio/SFX/Enemy_dying/sfx_enemy_dying_4.wav" id="1_nheks"]
+[ext_resource type="AudioStream" uid="uid://dagmk5b44l8pr" path="res://Audio/SFX/Enemy_dying/sfx_enemy_dying_3.wav" id="2_xxg02"]
+
+[resource]
+streams_count = 2
+stream_0/stream = ExtResource("1_nheks")
+stream_1/stream = ExtResource("2_xxg02")

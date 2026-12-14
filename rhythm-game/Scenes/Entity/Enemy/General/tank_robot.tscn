@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://p85gg66bqnm8" path="res://Scripts/Components/EnemyComponents/enemy_death_component.gd" id="6_ynq40"]
 [ext_resource type="Script" uid="uid://c1thi6r2w1nda" path="res://Scripts/Effects/white_hit_effect.gd" id="7_2g56d"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="8_gu734"]
+[ext_resource type="AudioStream" uid="uid://fvedn37qstu7" path="res://Audio/SFX/SFX_RANDOM/enemy_dying.tres" id="8_ljj10"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="10_tbmxp"]
 [ext_resource type="Script" uid="uid://bxo4ayj2m0l3" path="res://Scripts/Entity/FSM/States/enemy_orbit_to_player_state.gd" id="12_2g56d"]
 [ext_resource type="Script" uid="uid://cj2hx2u636uri" path="res://Scripts/Animation/tank_robot_animation.gd" id="12_gu734"]
@@ -167,6 +168,8 @@ enemy = NodePath("..")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
 score_value = 300
+death_sound = ExtResource("8_ljj10")
+volume_death_sound = -8.0
 metadata/_custom_type_script = "uid://p85gg66bqnm8"
 
 [node name="WhiteHitEffect" type="Node" parent="." unique_id=2136230589 node_paths=PackedStringArray("animated_sprite", "hurt_box")]

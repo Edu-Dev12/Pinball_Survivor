@@ -14,12 +14,14 @@
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="6_r7wf7"]
 [ext_resource type="PackedScene" uid="uid://7jt3es052ni" path="res://Scenes/Environment/flipper.tscn" id="7_7lf8o"]
 [ext_resource type="SpriteFrames" uid="uid://00efdki45518" path="res://Assets/Entity/Player/SpriteFrames/player_sprite_frames.tres" id="7_ox502"]
+[ext_resource type="Texture2D" uid="uid://deoiqrn3g0h7f" path="res://Assets/Entity/Player/ball_effect_spritesheet.png" id="8_2bhfk"]
 [ext_resource type="Script" uid="uid://db1l8o1gbostv" path="res://Scripts/Components/ControllerComponents/player_special_upgrade_component.gd" id="10_cjsg0"]
 [ext_resource type="Script" uid="uid://nd4ko4vpkdi3" path="res://Scripts/Components/HitboxComponents/hitbox_component.gd" id="11_4osmd"]
 [ext_resource type="Script" uid="uid://be75ofbvmjl6n" path="res://Scripts/Special/multiball_special.gd" id="11_wjfq1"]
 [ext_resource type="Script" uid="uid://cko7vnr33jko0" path="res://Scripts/Components/ControllerComponents/pass_throught_controller_compodent.gd" id="11_wksao"]
 [ext_resource type="PackedScene" uid="uid://co5pefa8pxnuq" path="res://Scenes/Entity/Player/multiball.tscn" id="12_yrgus"]
 [ext_resource type="Script" uid="uid://k5t182vt4jh" path="res://Scripts/Components/Player/player_streak_component.gd" id="13_wfu16"]
+[ext_resource type="AudioStream" uid="uid://cb3edh6u3f4r4" path="res://Audio/SFX/SFX_RANDOM/enemy_hit.tres" id="21_r7wf7"]
 
 [sub_resource type="Curve" id="Curve_gfrdd"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -42,9 +44,102 @@ metadata/_custom_type_script = "uid://c4jv6sqdkonri"
 [sub_resource type="CircleShape2D" id="CircleShape2D_rm36b"]
 radius = 20.4988
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7wf7"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(0, 0, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yp1sw"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(500, 0, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0ohl"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(1000, 0, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsog2"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(1500, 0, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1y4d"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(0, 400, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkldd"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(500, 400, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eupjm"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(1000, 400, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31qp5"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(1500, 400, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsowf"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(0, 800, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6fi8"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(500, 800, 500, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmlu4"]
+atlas = ExtResource("8_2bhfk")
+region = Rect2(1000, 800, 500, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pv2mu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7wf7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yp1sw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0ohl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsog2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1y4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkldd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eupjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31qp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsowf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6fi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmlu4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_2bhfk"]
+offsets = PackedFloat32Array(0, 0.99250937)
+colors = PackedColorArray(1, 1, 1, 0, 1.2628849, 0.8326648, 0, 1)
+
 [sub_resource type="Curve" id="Curve_yrgus"]
 _data = [Vector2(0.14356434, 0), 0.0, 0.0, 0, 0, Vector2(0.44554454, 0), 0.0, 0.0, 0, 0, Vector2(0.84653467, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 4
+
+[sub_resource type="Curve" id="Curve_pv2mu"]
+_data = [Vector2(0.0018726587, 0), 0.0, 0.0, 0, 0, Vector2(0.927905, 0.22928709), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="Curve" id="Curve_mcf8x"]
 _data = [Vector2(0, 0.12396699), 0.0, 0.0, 0, 0, Vector2(0.3704319, 0.8937007), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -87,7 +182,8 @@ contact_monitor = true
 script = ExtResource("2_078to")
 player = NodePath("..")
 effects = Array[ExtResource("4_oe0ut")]([SubResource("Resource_qx38b")])
-max_effect_scale = 2.0
+min_effect_scale = 0.3
+max_effect_scale = 1.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1630081939]
 scale = Vector2(0.3414182, 0.3394021)
@@ -104,23 +200,35 @@ update_rotation = false
 [node name="VisualContainer" type="Node2D" parent="." unique_id=1258022582]
 scale = Vector2(1.0001863, 0.99767053)
 
-[node name="PinballImage" type="AnimatedSprite2D" parent="VisualContainer" unique_id=2045320341]
+[node name="PlayerAnimation" type="AnimatedSprite2D" parent="VisualContainer" unique_id=2045320341]
 z_index = 1
 scale = Vector2(0.104, 0.104)
 sprite_frames = ExtResource("7_ox502")
 autoplay = "default"
+
+[node name="PassThroughAnimation" type="AnimatedSprite2D" parent="VisualContainer" unique_id=277395204]
+z_index = 1
+scale = Vector2(0.185, 0.185)
+sprite_frames = SubResource("SpriteFrames_pv2mu")
+frame = 1
+frame_progress = 0.109592
 
 [node name="Flipper" parent="VisualContainer" unique_id=380740414 instance=ExtResource("7_7lf8o")]
 release_duration = 0.02
 
 [node name="AnimationComponents" type="Node2D" parent="." unique_id=1967926830]
 
-[node name="AnimationSpeedFromVelocityComponent" type="Node" parent="AnimationComponents" unique_id=1122751491 node_paths=PackedStringArray("rigid_body", "animated_sprite", "player")]
+[node name="AnimationSpeedFromVelocityComponent" type="Node" parent="AnimationComponents" unique_id=1122751491 node_paths=PackedStringArray("rigid_body", "playerAnimation", "PassThroughAnimation", "player", "passThroughControllerComponent", "trail")]
 script = ExtResource("4_20bu7")
 min_anim_speed = 1.0
+min_rotation_speed = 0.0
 rigid_body = NodePath("../../RigidBody2D")
-animated_sprite = NodePath("../../VisualContainer/PinballImage")
+playerAnimation = NodePath("../../VisualContainer/PlayerAnimation")
+PassThroughAnimation = NodePath("../../VisualContainer/PassThroughAnimation")
 player = NodePath("../..")
+passThroughControllerComponent = NodePath("../../ControllerComponents/PassThroughControllerComponent")
+trail = NodePath("../../Trail_Effect")
+pass_through_gradient = SubResource("Gradient_2bhfk")
 
 [node name="CollisionComponents" type="Node2D" parent="." unique_id=1305891504]
 
@@ -134,14 +242,17 @@ rigidBody2D = NodePath("../../RigidBody2D")
 script = ExtResource("4_rt8bh")
 diagonal_tolerance_time = 0.03
 
-[node name="FlipperControllerComponent" type="Node" parent="ControllerComponents" unique_id=2049450949 node_paths=PackedStringArray("inputControllerComponent", "flipperHitComponent", "flipper")]
+[node name="FlipperControllerComponent" type="Node" parent="ControllerComponents" unique_id=2049450949 node_paths=PackedStringArray("inputControllerComponent", "flipperHitComponent", "flipper", "flipperAnimation")]
 script = ExtResource("5_ox502")
 hit_cooldown = 0.2
 inputControllerComponent = NodePath("../InputControllerComponent")
 flipperHitComponent = NodePath("../../MovementComponents/FlipperHitComponent")
 flipper = NodePath("../../VisualContainer/Flipper")
+flipperAnimation = NodePath("../../VisualContainer/Flipper/Pivot/FlipperSprite")
 max_charge_zoom = 1.0
 zoom_curve = SubResource("Curve_yrgus")
+weak_min_volume_db = -12.0
+weak_max_volume_db = 0.0
 
 [node name="PlayerSpecialControllerComponent" type="Node" parent="ControllerComponents" unique_id=2124146997 node_paths=PackedStringArray("player", "rigidBody2D", "special_scene")]
 script = ExtResource("10_cjsg0")
@@ -172,10 +283,11 @@ rigidBody2D = NodePath("../../RigidBody2D")
 
 [node name="FlipperHitComponent" type="Node" parent="MovementComponents" unique_id=1128045567 node_paths=PackedStringArray("customImpulsePhysic")]
 script = ExtResource("5_20bu7")
-hit_max_charge = 1000.0
+hit_max_charge = 2000.0
 hit_min_charge = 60.0
-hit_charge_speed = 7.0
+hit_charge_speed = 18.5
 dynamic_force_percent = 100.0
+hit_force_curve = SubResource("Curve_pv2mu")
 velocity_override_curve = SubResource("Curve_mcf8x")
 slow_motion_curve = SubResource("Curve_wfu16")
 heavy_impact_percent = 1.0
@@ -188,15 +300,19 @@ collision_mask = 32
 script = ExtResource("11_4osmd")
 damage = 10
 apply_ball_bounce = true
+hit_sound = ExtResource("21_r7wf7")
+volume_hit_sound = -7.0
 metadata/_custom_type_script = "uid://nd4ko4vpkdi3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=284572767]
 shape = SubResource("CircleShape2D_pv2mu")
 debug_color = Color(0.9939429, 0, 0.23695627, 0.41960785)
 
-[node name="PlayerStreakComponent" type="Node" parent="." unique_id=1941743159 groups=["Player_Streak"]]
+[node name="PlayerStreakComponent" type="Node" parent="." unique_id=1941743159 node_paths=PackedStringArray("hitBox") groups=["Player_Streak"]]
 script = ExtResource("13_wfu16")
 streak_timeout = 2.5
 max_streak = 40
+max_pitch_bonus = 2.0
+hitBox = NodePath("../HitboxComponent")
 
 [editable path="VisualContainer/Flipper"]

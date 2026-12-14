@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://0u7t0xeti7y8"]
+
+[ext_resource type="AudioStream" uid="uid://ctkjwm6dtqkgg" path="res://Audio/SFX/Bumper/sfx_bumper_1.wav" id="1_u67ub"]
+[ext_resource type="AudioStream" uid="uid://ymc62spp2n6q" path="res://Audio/SFX/Bumper/sfx_bumper_2.wav" id="2_vismp"]
+[ext_resource type="AudioStream" uid="uid://qk7m1exkbv0s" path="res://Audio/SFX/Bumper/sfx_bumper_3.wav" id="3_e2gm3"]
+[ext_resource type="AudioStream" uid="uid://efa1uheow6lf" path="res://Audio/SFX/Bumper/sfx_bumper_4.wav" id="4_wj6vw"]
+
+[resource]
+streams_count = 4
+stream_0/stream = ExtResource("1_u67ub")
+stream_1/stream = ExtResource("2_vismp")
+stream_2/stream = ExtResource("3_e2gm3")
+stream_3/stream = ExtResource("4_wj6vw")

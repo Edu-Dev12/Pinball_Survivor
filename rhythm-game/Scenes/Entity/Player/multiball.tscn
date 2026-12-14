@@ -92,11 +92,10 @@ autoplay = "default"
 
 [node name="AnimationComponents" type="Node2D" parent="." unique_id=325047563]
 
-[node name="AnimationSpeedFromVelocityComponent" type="Node" parent="AnimationComponents" unique_id=825594100 node_paths=PackedStringArray("rigid_body", "animated_sprite", "player")]
+[node name="AnimationSpeedFromVelocityComponent" type="Node" parent="AnimationComponents" unique_id=825594100 node_paths=PackedStringArray("rigid_body", "player")]
 script = ExtResource("3_8m7yr")
 min_anim_speed = 1.0
 rigid_body = NodePath("../../RigidBody2D")
-animated_sprite = NodePath("../../VisualContainer/PinballImage")
 player = NodePath("../..")
 
 [node name="CollisionComponents" type="Node2D" parent="." unique_id=834327061]

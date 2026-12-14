@@ -81,14 +81,19 @@ metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 [sub_resource type="Resource" id="Resource_o0ro1"]
 script = ExtResource("6_c458c")
 enemy_type = ExtResource("8_mt3j2")
-quantity = 1
+quantity = 3
+metadata/_custom_type_script = "uid://svqn7y4t103m"
+
+[sub_resource type="Resource" id="Resource_lrh7k"]
+script = ExtResource("6_c458c")
+enemy_type = ExtResource("7_mt3j2")
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
 [sub_resource type="Resource" id="Resource_3a08j"]
 script = ExtResource("6_d68a7")
 spawn_interval_groups = 7.5
 wave_time = 25.0
-enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_o0ro1")])
+enemies_to_spawn = Array[ExtResource("6_c458c")]([SubResource("Resource_o0ro1"), SubResource("Resource_lrh7k")])
 metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 
 [sub_resource type="Resource" id="Resource_kq4fe"]
@@ -168,7 +173,7 @@ metadata/_custom_type_script = "uid://c4jl11v3ndkde"
 [sub_resource type="Resource" id="Resource_c3w8u"]
 script = ExtResource("6_c458c")
 enemy_type = ExtResource("7_mt3j2")
-quantity = 6
+quantity = 9
 metadata/_custom_type_script = "uid://svqn7y4t103m"
 
 [sub_resource type="Resource" id="Resource_0l7tl"]

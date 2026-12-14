@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bbcfi1e602tuw" path="res://Resource/Effects/position_effect.gd" id="13_xol7p"]
 [ext_resource type="Script" uid="uid://be4sxaq4mu3hc" path="res://Resource/Effects/score_effect.gd" id="14_xol7p"]
 [ext_resource type="PackedScene" uid="uid://u116yfkbse07" path="res://Scenes/Effects/dead_body_effect.tscn" id="15_gpx3d"]
+[ext_resource type="AudioStream" uid="uid://fvedn37qstu7" path="res://Audio/SFX/SFX_RANDOM/enemy_dying.tres" id="15_q0udv"]
 [ext_resource type="Script" uid="uid://qx8pxlfrqqeh" path="res://Scripts/Entity/FSM/Base/fsm.gd" id="16_647ke"]
 [ext_resource type="Script" uid="uid://c4jv6sqdkonri" path="res://Resource/Effects/complex_effect_data.gd" id="16_td6jc"]
 [ext_resource type="Script" uid="uid://dyl4bktkec1w0" path="res://Scripts/Entity/FSM/States/General/enemy_chase_state.gd" id="17_srl2u"]
@@ -203,6 +204,8 @@ animated_sprite_2d = NodePath("../AnimatedSprite2D")
 health_component = NodePath("../HealthComponent")
 score_value = 150
 effects = Array[ExtResource("12_h0rip")]([SubResource("Resource_ft3o8"), SubResource("Resource_h0rip"), SubResource("Resource_xol7p")])
+death_sound = ExtResource("15_q0udv")
+volume_death_sound = -8.0
 
 [node name="WhiteHitEffect" type="Node" parent="." unique_id=1867283644 node_paths=PackedStringArray("animated_sprite", "hurt_box")]
 script = ExtResource("19_hvhef")

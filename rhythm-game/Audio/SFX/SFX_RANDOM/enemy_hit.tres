@@ -1,0 +1,23 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cb3edh6u3f4r4"]
+
+[ext_resource type="AudioStream" uid="uid://dy44ou6tgkamm" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_1.wav" id="1_j177g"]
+[ext_resource type="AudioStream" uid="uid://bnexfu8a3rje" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_2.wav" id="2_5ijin"]
+[ext_resource type="AudioStream" uid="uid://bhjwvlt40cexv" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_3.wav" id="3_5k64w"]
+[ext_resource type="AudioStream" uid="uid://rh6yqrnjjxr0" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_4.wav" id="4_1x10h"]
+[ext_resource type="AudioStream" uid="uid://b67foelftftg0" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_5.wav" id="5_n82j1"]
+[ext_resource type="AudioStream" uid="uid://drmbkm4na30in" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_6.wav" id="6_q3dnf"]
+[ext_resource type="AudioStream" uid="uid://deoayj768pqfn" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_7.wav" id="7_q30t0"]
+[ext_resource type="AudioStream" uid="uid://cbipol8qk0711" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_8.wav" id="8_6gy60"]
+[ext_resource type="AudioStream" uid="uid://cwkjul531c1fp" path="res://Audio/SFX/Enemy_Hit/sfx_ball_high_9.wav" id="9_adn84"]
+
+[resource]
+streams_count = 9
+stream_0/stream = ExtResource("1_j177g")
+stream_1/stream = ExtResource("2_5ijin")
+stream_2/stream = ExtResource("3_5k64w")
+stream_3/stream = ExtResource("4_1x10h")
+stream_4/stream = ExtResource("5_n82j1")
+stream_5/stream = ExtResource("6_q3dnf")
+stream_6/stream = ExtResource("7_q30t0")
+stream_7/stream = ExtResource("8_6gy60")
+stream_8/stream = ExtResource("9_adn84")

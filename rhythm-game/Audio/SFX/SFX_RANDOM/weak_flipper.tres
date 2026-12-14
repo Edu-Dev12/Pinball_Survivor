@@ -1,0 +1,19 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cf668cp68vqoh"]
+
+[ext_resource type="AudioStream" uid="uid://3vrtbuovy3r8" path="res://Audio/SFX/Flipper/sfx_flipper_weak_1.wav" id="1_fkuf3"]
+[ext_resource type="AudioStream" uid="uid://1py5vaunmqbc" path="res://Audio/SFX/Flipper/sfx_flipper_weak_2.wav" id="2_5n4f0"]
+[ext_resource type="AudioStream" uid="uid://m0gh7rlxxorp" path="res://Audio/SFX/Flipper/sfx_flipper_weak_3.wav" id="3_qcby4"]
+[ext_resource type="AudioStream" uid="uid://cfywknkrw3bxx" path="res://Audio/SFX/Flipper/sfx_flipper_weak_4.wav" id="4_he5c2"]
+[ext_resource type="AudioStream" uid="uid://ckn4jm1mb3cwl" path="res://Audio/SFX/Flipper/sfx_flipper_weak_5.wav" id="5_r0pj6"]
+[ext_resource type="AudioStream" uid="uid://cp8ua061uyndg" path="res://Audio/SFX/Flipper/sfx_flipper_weak_6.wav" id="6_uvo6h"]
+[ext_resource type="AudioStream" uid="uid://rlk8t1t8dpb2" path="res://Audio/SFX/Flipper/sfx_flipper_weak_7.wav" id="7_3wdkr"]
+
+[resource]
+streams_count = 7
+stream_0/stream = ExtResource("1_fkuf3")
+stream_1/stream = ExtResource("2_5n4f0")
+stream_2/stream = ExtResource("3_qcby4")
+stream_3/stream = ExtResource("4_he5c2")
+stream_4/stream = ExtResource("5_r0pj6")
+stream_5/stream = ExtResource("6_uvo6h")
+stream_6/stream = ExtResource("7_3wdkr")
